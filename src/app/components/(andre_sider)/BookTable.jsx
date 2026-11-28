@@ -51,8 +51,8 @@ const BookTable = ({ reservations }) => {
           const isBooked = reservations.some((res) => res.table === String(table.number) && res.date.slice(0, 10) === selectedDate);
           const isSelected = selectedTable === table.number;
           return (
-            <div
-              tabIndex={0}
+            <button
+              type="button"
               className={`relative ${isBooked ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
               key={table.number}
               onClick={() => {
@@ -61,7 +61,7 @@ const BookTable = ({ reservations }) => {
             >
               <img src={!isSelected ? tableImages[table.type] : PinktableImages[table.type]} alt={`Table ${table.number}`} />
               <span className={`absolute inset-0 flex items-center justify-center ${numberOffset[table.type]}`}>{table.number}</span>
-            </div>
+            </button>
           );
         })}
       </section>
@@ -76,8 +76,8 @@ const BookTable = ({ reservations }) => {
                 .map((table) => {
                   const isBooked = reservations.some((res) => res.table === String(table.number) && res.date.slice(0, 10) === selectedDate);
                   return (
-                    <div
-                      tabIndex={0}
+                    <button
+                      type="button"
                       key={table.number}
                       onClick={() => {
                         if (!isBooked) setSelectedTable(table.number);
@@ -86,7 +86,7 @@ const BookTable = ({ reservations }) => {
                     >
                       <img src="/assets/table/TableMobile.svg" alt={`Table ${table.number}`} />
                       <span className="absolute inset-0 flex items-center justify-center">{table.number}</span>
-                    </div>
+                    </button>
                   );
                 })}
             </div>
