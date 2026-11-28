@@ -122,7 +122,7 @@ const MusicPlayer = () => {
               {currentTrack.name}
             </h2>
             <input
-              tabindex={0}
+              tabIndex={0}
               type="range"
               min="0"
               max={duration}
@@ -137,7 +137,7 @@ const MusicPlayer = () => {
               </p>
               <div className="flex gap-4">
                 <button
-                  tabindex={0}
+                  tabIndex={0}
                   onClick={prevTrack}
                   aria-label="Previous track"
                   className="focus"
@@ -145,7 +145,7 @@ const MusicPlayer = () => {
                   <FaBackward className="size-8 track:size-4 md:size-6" />
                 </button>
                 <button
-                  tabindex={0}
+                  tabIndex={0}
                   onClick={togglePlay}
                   aria-label={isPlaying ? "Pause" : "Play"}
                   className="focus rounded-full border border-(--accent1) p-4 "
@@ -157,7 +157,7 @@ const MusicPlayer = () => {
                   )}
                 </button>
                 <button
-                  tabindex={0}
+                  tabIndex={0}
                   onClick={nextTrack}
                   aria-label="Next track"
                   className="focus"
@@ -165,7 +165,7 @@ const MusicPlayer = () => {
                   <FaForward className="size-8 track:size-4  md:size-6" />
                 </button>
                 <button
-                  tabindex={0}
+                  tabIndex={0}
                   onClick={shuffleTrack}
                   aria-label="Choose a random track"
                   className="focus"
@@ -173,7 +173,7 @@ const MusicPlayer = () => {
                   <FaRandom className="size-8 track:size-4  md:size-6" />
                 </button>
               </div>
-              <div tabindex={0} className="focus flex items-center gap-2">
+              <div tabIndex={0} className="focus flex items-center gap-2">
                 <FaVolumeUp className="size-8 track:size-4 md:size-6" />
                 <input
                   type="range"

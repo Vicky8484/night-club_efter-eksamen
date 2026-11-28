@@ -45,7 +45,7 @@ const Footer = () => {
             <h3>News</h3>
             <div className="flex flex-col gap-6">
               <div
-                tabindex={0}
+                tabIndex={0}
                 className="focus flex gap-2 cursor-pointer transition duration-300 hover:bg-(--subtle)/75 p-1"
               >
                 <Image
@@ -61,7 +61,7 @@ const Footer = () => {
                 </p>
               </div>
               <div
-                tabindex={0}
+                tabIndex={0}
                 className="focus flex gap-2 cursor-pointer transition duration-300  hover:bg-(--subtle)/75 p-1"
               >
                 <Image
@@ -82,7 +82,7 @@ const Footer = () => {
             <h3>Recent posts</h3>
             <div className="flex flex-col gap-6">
               <div
-                tabindex={0}
+                tabIndex={0}
                 className="focus flex gap-2 cursor-pointer transition duration-300 hover:bg-(--subtle)/75 p-1"
               >
                 <VscTwitter className="text-(--accent1) size-9" />
@@ -93,7 +93,7 @@ const Footer = () => {
                 </p>
               </div>
               <div
-                tabindex={0}
+                tabIndex={0}
                 className="focus flex gap-2 cursor-pointer transition duration-300 hover:bg-(--subtle)/75 p-1"
               >
                 <VscTwitter className="text-(--accent1) size-9" />
@@ -114,21 +114,21 @@ const Footer = () => {
             <p className="font-bold">Stay Connected With Us</p>
             <div className="flex gap-2">
               <div
-                tabindex={0}
+                tabIndex={0}
                 aria-label="Facebook"
                 className="focus border-2 border-foreground w-10 h-10 flex items-center justify-center transition duration-300 hover:border-(--accent1) hover:text-(--accent1)"
               >
                 <FaFacebookF />
               </div>
               <div
-                tabindex={0}
+                tabIndex={0}
                 aria-label="Instagram"
                 className="focus border-2 border-foreground w-10 h-10 flex items-center justify-center transition duration-300 hover:border-(--accent1) hover:text-(--accent1)"
               >
                 <FaInstagram />
               </div>
               <div
-                tabindex={0}
+                tabIndex={0}
                 aria-label="Snapchat"
                 className="focus border-2 border-foreground w-10 h-10 flex items-center justify-center transition duration-300 hover:border-(--accent1) hover:text-(--accent1)"
               >

@@ -44,7 +44,7 @@ const WelcomeFeatured = ({src, alt, ikon, overskrift, beskrivelse}) => {
         whileHover="hover"
         whileFocus="hover"
         whileTap="hover"
-        tabindex={0}
+        tabIndex={0}
         aria-expanded={cardIsOpen}
         className="focus group relative isolate block aspect-square md:aspect-3/4 overflow-hidden"
       >

@@ -1,14 +1,21 @@
 "use client";
 
-import {useState} from "react";
+import {useActionState, useEffect, startTransition} from "react";
+import {postSubscribe} from "@/app/actions/actions";
+
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {SubscribeSchema} from "@/app/components/(forms)/schema/subscribeSchema";
+
 import BorderBlockBtn from "@/app/components/(knapper)/BorderBlockBtn";
 import Title from "@/app/components/(alle_sider)/Title";
 
 const SubscribeForm = () => {
-  const [status, setStatus] = useState(null);
+  const [state, formAction, isPending] = useActionState(postSubscribe, {
+    success: null,
+    message: "",
+    fieldErrors: {},
+  });
 
   const {
     register,
@@ -20,41 +27,20 @@ const SubscribeForm = () => {
     defaultValues: {email: ""},
   });
 
-  async function onSubmit({email}) {
-    setStatus(null);
+  function onSubmit({email}) {
+    const formData = new FormData();
+    formData.set("email", email);
 
-    try {
-      const response = await fetch(
-        "https://night-club-api-2026-1nvc.onrender.com/newsletters",
-        {
-          method: "POST",
-          headers: {"Content-Type": "application/json"},
-          body: JSON.stringify({email}),
-        },
-      );
-
-      if (!response.ok) {
-        const result = await response.json();
-        setStatus({
-          success: false,
-          message:
-            result.error?.details?.[0]?.message ??
-            result.error?.message ??
-            "Could not subscribe",
-        });
-        return;
-      }
-
-      setStatus({success: true, message: "Thanks for subscribing!"});
-
-      reset();
-    } catch {
-      setStatus({
-        success: false,
-        message: "Could not connect to the server, please try again",
-      });
-    }
+    startTransition(() => {
+      formAction(formData);
+    });
   }
+
+  useEffect(() => {
+    if (state.success) reset();
+  }, [state.success, reset]);
+
+  const emailError = errors.email?.message ?? state.fieldErrors?.email?.[0];
 
   return (
     <section className="py-(--big-block-space) flex flex-col gap-4">
@@ -66,7 +52,6 @@ const SubscribeForm = () => {
 
       <form
         onSubmit={handleSubmit(onSubmit)}
-        action=""
         className="flex items-end justify-center mt-4"
       >
         <label className="flex flex-col gap-3" htmlFor="email">
@@ -79,30 +64,35 @@ const SubscribeForm = () => {
               type="email"
               id="email"
             />
-            <BorderBlockBtn type="submit" link="" buttontxt="Subscribe" />
+            <BorderBlockBtn
+              buttontxt={isPending ? "Sending..." : "Subscribe"}
+              type="submit"
+              disabled={isPending}
+              className="w-full md:w-fit self-end"
+            />
           </div>
 
-          {errors.email && (
+          {emailError && (
             <p
               role="alert"
               className="timedMessageBox mt-2 rounded p-3 w-full md:max-w-2/3 flex mx-auto justify-center items-center text-center bg-red-400 text-foreground"
             >
-              {errors.email.message}
+              {emailError}
             </p>
           )}
         </label>
       </form>
 
-      {status && (
+      {state.message && (
         <p
-          role={status.success ? "status" : "alert"}
+          role={state.success ? "status" : "alert"}
           className={`timedMessageBox mt-2 rounded p-3 w-full md:max-w-2/3 flex mx-auto justify-center items-center ${
-            status.success
+            state.success
               ? "text-center bg-green-500 text-foreground"
               : "text-center bg-red-400 text-foreground"
           }`}
         >
-          {status.message}
+          {state.message}
         </p>
       )}
     </section>

@@ -2,7 +2,10 @@
 
 import {revalidatePath} from "next/cache";
 import {Comment} from "@/app/components/(forms)/schema/commentSchema";
+import {SubscribeSchema} from "@/app/components/(forms)/schema/subscribeSchema";
 import * as z from "zod";
+
+// server action for at indsende kommentarer
 
 const postComment = async (prevState, formData) => {
   const eventId = formData.get("eventId");
@@ -55,6 +58,8 @@ const postComment = async (prevState, formData) => {
   }
 };
 
+// sever action for at slette kommentarer
+
 export async function deleteComment(commentId, eventId, ownerId) {
   try {
     const commentResponse = await fetch(
@@ -92,5 +97,49 @@ export async function deleteComment(commentId, eventId, ownerId) {
       message: "The comment could not be deleted",
     };
   }
+}
+
+// server action for at indsende email til nyhedsbrev
+
+export async function postSubscribe(prevState, formData) {
+  const result = SubscribeSchema.safeParse({
+    email: formData.get("email"),
+  });
+
+  if (!result.success) {
+    return {
+      success: false,
+      message: "",
+      fieldErrors: result.error.flatten().fieldErrors,
+    };
+  }
+
+  const response = await fetch(
+    "https://night-club-api-2026-1nvc.onrender.com/newsletters",
+    {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(result.data),
+    },
+  );
+
+  if (!response.ok) {
+    const data = await response.json();
+
+    return {
+      success: false,
+      message:
+        data.error?.details?.[0]?.message ??
+        data.error?.message ??
+        "Could not subscribe",
+      fieldErrors: {},
+    };
+  }
+
+  return {
+    success: true,
+    message: "Thanks for subscribing!",
+    fieldErrors: {},
+  };
 }
 export default postComment;
