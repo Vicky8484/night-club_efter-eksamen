@@ -11,13 +11,15 @@ import BorderBlockBtn from "@/app/components/(knapper)/BorderBlockBtn";
 import Title from "@/app/components/(alle_sider)/Title";
 
 const SubscribeForm = () => {
+  // Server-actionens state
+
   const [state, subscriptionAction, isPending] = useActionState(postSubscribe, {
     success: null,
     message: "",
     fieldErrors: {},
   });
 
-  const [notificationKey, setNotificationKey] = useState(0);
+  // Formular og validering med RHF
 
   const {
     register,
@@ -42,6 +44,10 @@ const SubscribeForm = () => {
       subscriptionAction(formData);
     });
   }
+
+  // Notifikation key til succes/fejl-meddelelser
+
+  const [notificationKey, setNotificationKey] = useState(0);
 
   useEffect(() => {
     if (state.success === null) return;

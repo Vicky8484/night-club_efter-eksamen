@@ -2,7 +2,8 @@ import BorderBlockBtn from "@/app/components/(knapper)/BorderBlockBtn";
 import Image from "next/image";
 
 const BilledTekst = ({event, reverse}) => {
-  //Kodestykke kopieret fra Gemini output
+  // Dato formattering
+  // Kodestykke kopieret fra Gemini output
 
   const dateObj = new Date(event.date);
 

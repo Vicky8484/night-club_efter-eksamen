@@ -4,12 +4,14 @@ import {useEffect, useState} from "react";
 import {scrollX} from "@/app/scroll";
 
 const ScrollBtns = ({scrollRef}) => {
+  // States
+
   const [canScrollBack, setCanScrollBack] = useState(false);
   const [canScrollForward, setCanScrollForward] = useState(false);
 
-  useEffect(() => {
-    // Kopieret fra Gemini output:
+  // Kopieret fra Gemini output:
 
+  useEffect(() => {
     const container = scrollRef.current;
     if (!container) return;
 
@@ -80,9 +82,3 @@ const ScrollBtns = ({scrollRef}) => {
 };
 
 export default ScrollBtns;
-
-/*  <img
-          src="/assets/icon/Play.svg"
-          alt="ikon"
-          className="group-disabled:opacity-40 group-hover:text-(--accent1)"
-        /> */
