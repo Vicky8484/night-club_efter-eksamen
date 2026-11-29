@@ -1,19 +1,25 @@
 "use client";
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
-import {ContactForms} from "@/app/components/(forms)/schema/ContactZodSchema";
-import Title from "@/app/components/(alle_sider)/Title";
+import {
+  ContactForms,
+  initialContact,
+} from "@/app/components/(forms)/schema/ContactZodSchema";
 import SubmitBtn from "@/app/components/(knapper)/SubmitBtn";
-import {useState} from "react";
+import {useState, useEffect} from "react";
 
 export default function ContactUsForm() {
   const {
     register,
     handleSubmit,
     reset,
+    clearErrors,
     formState: {errors},
   } = useForm({
     resolver: zodResolver(ContactForms),
+    defaultValues: initialContact,
+    mode: "onSubmit",
+    reValidateMode: "onSubmit",
   });
 
   const [status, setStatus] = useState(null);
@@ -34,17 +40,35 @@ export default function ContactUsForm() {
       );
       if (!res.ok) {
         const result = await res.json();
-        setStatus(
-          result.error?.details?.[0]?.message || "Something went wrong :(",
-        );
+        setStatus({
+          success: false,
+          message:
+            result.error?.details?.[0]?.message || "Something went wrong :(",
+        });
         return;
       }
-      setStatus("Thank you for your message!");
-      reset();
+      setStatus({
+        success: true,
+        message: "Thank you for your message!",
+      });
+      reset(initialContact);
     } catch (error) {
-      setStatus("your message did not get through :( try again");
+      setStatus({
+        success: false,
+        message: "your message did not get through :( try again",
+      });
     }
   };
+
+  // Notification key til fejl-/succesmeddelelse
+
+  const [notificationKey, setNotificationKey] = useState(0);
+
+  useEffect(() => {
+    if (status) {
+      setNotificationKey((previous) => previous + 1);
+    }
+  }, [status]);
 
   return (
     <section className="py-(--big-block-space)">
@@ -65,8 +89,8 @@ export default function ContactUsForm() {
           />
           {errors.name && (
             <p
-              role={status.success ? "status" : "alert"}
-              className="text-red-500"
+              role="alert"
+              className="timedMessageBox mt-2 rounded p-3 w-full flex mx-auto justify-center items-center text-center bg-red-400 text-foreground"
             >
               {errors.name.message}
             </p>
@@ -82,12 +106,14 @@ export default function ContactUsForm() {
             placeholder="Your Email"
             type="email"
             id="Email"
-            {...register("email")}
+            {...register("email", {
+              onChange: () => clearErrors("email"),
+            })}
           />
           {errors.email && (
             <p
-              role={status.success ? "status" : "alert"}
-              className="text-red-500"
+              role="alert"
+              className="timedMessageBox mt-2 rounded p-3 w-full flex mx-auto justify-center items-center text-center bg-red-400 text-foreground"
             >
               {errors.email.message}
             </p>
@@ -106,10 +132,11 @@ export default function ContactUsForm() {
             id="content"
             {...register("content")}
           />
+
           {errors.content && (
             <p
-              role={status.success ? "status" : "alert"}
-              className="text-red-500"
+              role="alert"
+              className="timedMessageBox mt-2 rounded p-3 w-full flex mx-auto justify-center items-center text-center bg-red-400 text-foreground"
             >
               {errors.content.message}
             </p>
@@ -118,7 +145,19 @@ export default function ContactUsForm() {
 
         <SubmitBtn buttontxt="Send" className="w-full md:w-fit self-end" />
       </form>
-      {status && <p>{status}</p>}
+
+      {status && (
+        <p
+          key={notificationKey}
+          className={`timedMessageBox mt-4 rounded p-3 ${
+            status.success
+              ? "text-center bg-green-500 text-foreground"
+              : "text-center bg-red-400 text-foreground"
+          }`}
+        >
+          {status.message}
+        </p>
+      )}
     </section>
   );
 }

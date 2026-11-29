@@ -9,3 +9,9 @@ export const ContactForms = z.object({
   email: z.email("Please enter a valid email"),
   content: z.string().trim().min(1, "please write your comment"),
 });
+
+export const initialContact = {
+  name: "",
+  email: "",
+  content: "",
+};
