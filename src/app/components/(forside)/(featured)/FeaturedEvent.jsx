@@ -21,7 +21,7 @@ const buttonVariants = {
 const Event = ({event}) => {
   const [cardIsOpen, setCardIsOpen] = useState(false);
 
-  //Kodestykke kopieret fra Gemini output
+  // Kodestykke kopieret fra Gemini output
 
   const dateObj = new Date(event.date);
 
@@ -37,7 +37,7 @@ const Event = ({event}) => {
 
   const formattedDate = `${datePart} · ${timePart}`;
 
-  //Slut
+  // Slut
 
   return (
     <article className="w-full shrink-0 snap-center md:snap-start">

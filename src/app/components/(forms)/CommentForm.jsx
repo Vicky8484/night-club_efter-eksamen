@@ -18,7 +18,15 @@ import {
 } from "@/app/components/(forms)/schema/commentSchema";
 
 const CommentForm = ({eventId}) => {
-  //Ejer ID
+  // Server-actionens state
+
+  const [state, postCommentAction, isPending] = useActionState(postComment, {
+    success: null,
+    message: "",
+    fieldErrors: {},
+  });
+
+  // Kommentarens ejer-ID
 
   const [ownerId, setOwnerId] = useState("");
 
@@ -33,13 +41,7 @@ const CommentForm = ({eventId}) => {
     setOwnerId(storedOwnerId);
   }, []);
 
-  // Validering
-
-  const [state, postCommentAction, isPending] = useActionState(postComment, {
-    success: null,
-    message: "",
-    fieldErrors: {},
-  });
+  // Formular og validering med RHF
 
   const {
     register,
@@ -50,8 +52,6 @@ const CommentForm = ({eventId}) => {
     resolver: zodResolver(Comment),
     defaultValues: initialComment,
   });
-
-  //
 
   function onSubmit(data) {
     const formData = new FormData();
@@ -68,6 +68,10 @@ const CommentForm = ({eventId}) => {
     });
   }
 
+  const formRef = useRef(null);
+
+  // Visning af valideringsfejl
+
   function showFieldError(fieldName) {
     const error = errors[fieldName]?.message;
 
@@ -78,7 +82,8 @@ const CommentForm = ({eventId}) => {
     ) : null;
   }
 
-  const formRef = useRef(null);
+  // Notifikation key til succes/fejl-meddelelser
+
   const [notificationKey, setNotificationKey] = useState(0);
 
   useEffect(() => {

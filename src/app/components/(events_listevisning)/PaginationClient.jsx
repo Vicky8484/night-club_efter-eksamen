@@ -9,16 +9,15 @@ const Pagination = ({
   const totalPages = Math.ceil(totalEvents / eventsPerPage);
 
   // Kodestykke kopieret fra Copilot output:
-  // Håndterer valg af en bestemt side og scroll
+
   const goToPage = (page) => {
-    // Kalder parent-komponentens setter via prop
-    // page indeholder det sidetal som bliver sendt ind, når funktionen bliver kaldt
     setCurrentPage(page);
     document.getElementById("startHer")?.scrollIntoView({
       behavior: "smooth",
       block: "start",
     });
   };
+
   // Slut
 
   return (
@@ -44,5 +43,4 @@ const Pagination = ({
   );
 };
 
-// Eksporterer komponenten som default, så EventsClient kan importere den uden navngivne klammer.
 export default Pagination;
