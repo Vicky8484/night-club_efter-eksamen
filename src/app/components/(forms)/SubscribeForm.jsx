@@ -1,6 +1,6 @@
 "use client";
 
-import {useActionState, useEffect, startTransition} from "react";
+import {useActionState, useEffect, useState, startTransition} from "react";
 import {postSubscribe} from "@/app/actions/actions";
 
 import {useForm} from "react-hook-form";
@@ -11,36 +11,49 @@ import BorderBlockBtn from "@/app/components/(knapper)/BorderBlockBtn";
 import Title from "@/app/components/(alle_sider)/Title";
 
 const SubscribeForm = () => {
-  const [state, formAction, isPending] = useActionState(postSubscribe, {
+  const [state, subscriptionAction, isPending] = useActionState(postSubscribe, {
     success: null,
     message: "",
     fieldErrors: {},
   });
 
+  const [notificationKey, setNotificationKey] = useState(0);
+
   const {
     register,
     handleSubmit,
     reset,
+    clearErrors,
     formState: {errors},
   } = useForm({
     resolver: zodResolver(SubscribeSchema),
     defaultValues: {email: ""},
+    mode: "onSubmit",
+    reValidateMode: "onSubmit",
   });
 
   function onSubmit({email}) {
+    clearErrors("email");
+
     const formData = new FormData();
     formData.set("email", email);
 
     startTransition(() => {
-      formAction(formData);
+      subscriptionAction(formData);
     });
   }
 
   useEffect(() => {
-    if (state.success) reset();
-  }, [state.success, reset]);
+    if (state.success === null) return;
 
-  const emailError = errors.email?.message ?? state.fieldErrors?.email?.[0];
+    setNotificationKey((previous) => previous + 1);
+
+    if (state.success) {
+      reset({email: ""});
+    }
+  }, [state, reset]);
+
+  const emailError = errors.email?.message;
 
   return (
     <section className="py-(--big-block-space) flex flex-col gap-4">
@@ -58,7 +71,9 @@ const SubscribeForm = () => {
           <p className="sr-only">Your email address</p>
           <div className="flex flex-col md:flex-row gap-3 w-full">
             <input
-              {...register("email")}
+              {...register("email", {
+                onChange: () => clearErrors("email"),
+              })}
               className="border-2 md:border-b-2 md:border-x-0 md:border-t-0 border-white p-3 md:px-3 md:py-0 w-full md:min-w-80 focus:outline-none focus:border-(--accent1) transition-colors duration-800 ease-in-out"
               placeholder="Enter Your Email"
               type="email"
@@ -85,6 +100,7 @@ const SubscribeForm = () => {
 
       {state.message && (
         <p
+          key={notificationKey}
           role={state.success ? "status" : "alert"}
           className={`timedMessageBox mt-2 rounded p-3 w-full md:max-w-2/3 flex mx-auto justify-center items-center ${
             state.success

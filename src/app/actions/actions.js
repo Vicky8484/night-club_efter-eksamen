@@ -126,6 +126,17 @@ export async function postSubscribe(prevState, formData) {
   if (!response.ok) {
     const data = await response.json();
 
+    if (
+      response.status === 409 ||
+      data.error?.code === "EMAIL_ALREADY_SUBSCRIBED"
+    ) {
+      return {
+        success: false,
+        message: "You have already submitted this email",
+        fieldErrors: {},
+      };
+    }
+
     return {
       success: false,
       message:
