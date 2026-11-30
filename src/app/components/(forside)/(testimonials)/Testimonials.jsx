@@ -54,26 +54,28 @@ const Testimonials = ({testimonials}) => {
               src={`https://night-club-api-2026-1nvc.onrender.com${testimonial.asset.url}`}
               alt={testimonial.asset.alt}
             />
-            <h1>{testimonial.name}</h1>
-            <p className="max-w-[64ch] text-center">{testimonial.content}</p>
+            <h1>{testimonial.name || "This persons name is missing"}</h1>
+            <p className="max-w-[64ch] text-center">
+              {testimonial.content || "Guess they had no comments"}
+            </p>
 
             <div className="flex gap-2">
               <a
-                aria-label={`Facebook profile for ${testimonial.name}`}
+                aria-label={`Facebook profile for ${testimonial.name || "This persons name is missing"}`}
                 tabIndex={0}
                 className="focus border-2 border-foreground w-10 h-10 flex items-center justify-center transition duration-300 hover:border-(--color-accent-hover) hover:text-(--color-accent-hover)"
               >
                 <FaFacebookF className="size-5" />
               </a>
               <a
-                aria-label={`Twitter profile for ${testimonial.name}`}
+                aria-label={`Twitter profile for ${testimonial.name || "This persons name is missing"}`}
                 tabIndex={0}
                 className="focus border-2 border-foreground w-10 h-10 flex items-center justify-center transition duration-300 hover:border-(--color-accent-hover) hover:text-(--color-accent-hover)"
               >
                 <FaTwitter className="size-5" />
               </a>
               <a
-                aria-label={`Snapchat profile for ${testimonial.name}`}
+                aria-label={`Snapchat profile for ${testimonial.name || "This persons name is missing"}`}
                 tabIndex={0}
                 className="focus border-2 border-foreground w-10 h-10 flex items-center justify-center transition duration-300 hover:border-(--color-accent-hover) hover:text-(--color-accent-hover)"
               >

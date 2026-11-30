@@ -70,7 +70,7 @@ export default async function BookTable({params}) {
   return (
     <>
       <Header />
-      <MiniHero overskrift={event.title} />
+      <MiniHero overskrift={event.title || "Event title is coming"} />
 
       <section className="full-bleed gap-4 p-4 rounded-xl">
         <Image
@@ -111,7 +111,7 @@ export default async function BookTable({params}) {
             <article className="flex flex-col gap-4">
               <div>
                 <h3>DESCRIPTION</h3>
-                <p>{event.description}</p>
+                <p>{event.description || "Description is coming"}</p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-0">
@@ -125,7 +125,7 @@ export default async function BookTable({params}) {
                       >
                         {artist.toUpperCase()}
                       </li>
-                    ))}
+                    )) || "Lineup is coming"}
                   </ul>
                 </div>
                 <div>
@@ -138,14 +138,14 @@ export default async function BookTable({params}) {
                             className="inline-block size-2.5 rounded-full bg-(--accent1) ring-2 ring-(--accent1)/40 shadow-[0_0_10px_2px_var(--accent1)]"
                             aria-hidden="true"
                           />
-                          {/* <span className="text-(--accent1)">⬤</span> */}
+
                           <time dateTime={time}>{time}</time>
                           <span>—</span>
                         </div>
 
                         <span>{label}</span>
                       </li>
-                    ))}
+                    )) || "Schedule is not settled"}
                   </ul>
                 </div>
               </div>
@@ -157,10 +157,10 @@ export default async function BookTable({params}) {
             >
               <h4 className="font-bold text-foreground/75">TICKETS & ENTRY</h4>
               <h4 className="flex justify-between">
-                PRICE <span>{event.price}</span>
+                PRICE <span>{event.price || "Price is coming"}</span>
               </h4>
               <h4 className="flex justify-between">
-                AGE LIMIT <span>{event.ageLimit}</span>
+                AGE LIMIT <span>{event.ageLimit || "Age limit is coming"}</span>
               </h4>
               <span className="bg-red-400 p-1 w-full text-foreground text-sm text-center rounded-full">
                 ID REQUIRED
