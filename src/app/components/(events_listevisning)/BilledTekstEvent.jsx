@@ -5,19 +5,18 @@ const BilledTekst = ({event, reverse}) => {
   // Dato formattering
   // Kodestykke kopieret fra Gemini output
 
-  const dateObj = new Date(event.date);
+  const dateObj = event?.date ? new Date(event.date) : null;
 
-  const datePart = dateObj.toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-  });
-
-  const timePart = dateObj.toLocaleTimeString("en-GB", {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-
-  const formattedDate = `${datePart} · ${timePart}`;
+  const formattedDate =
+    dateObj && !Number.isNaN(dateObj.getTime())
+      ? `${dateObj.toLocaleDateString("en-US", {
+          month: "long",
+          day: "numeric",
+        })} · ${dateObj.toLocaleTimeString("en-GB", {
+          hour: "2-digit",
+          minute: "2-digit",
+        })}`
+      : "Date to be announced";
 
   //Slut
 
@@ -39,13 +38,17 @@ const BilledTekst = ({event, reverse}) => {
         className={`flex flex-col p-4 gap-3 ${reverse ? "events:order-1" : "events:order-2"}`}
       >
         <div>
-          <h3 className="text-foreground">{event.title}</h3>
+          <h3 className="text-foreground">
+            {event.title || "Event title is coming..."}
+          </h3>
           <p>
             <span className="text-(--accent1)">{formattedDate}</span> |{" "}
-            {event.location}
+            {event.location || "Location not chosen yet"}
           </p>
           <br />
-          <p className="text-foreground/75">{event.description}</p>
+          <p className="text-foreground/75">
+            {event.description || "No description available yet"}
+          </p>
         </div>
 
         <BorderBlockBtn

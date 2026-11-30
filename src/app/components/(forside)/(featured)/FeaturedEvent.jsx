@@ -21,23 +21,23 @@ const buttonVariants = {
 const Event = ({event}) => {
   const [cardIsOpen, setCardIsOpen] = useState(false);
 
+  // Dato formattering
   // Kodestykke kopieret fra Gemini output
 
-  const dateObj = new Date(event.date);
+  const dateObj = event?.date ? new Date(event.date) : null;
 
-  const datePart = dateObj.toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-  });
+  const formattedDate =
+    dateObj && !Number.isNaN(dateObj.getTime())
+      ? `${dateObj.toLocaleDateString("en-US", {
+          month: "long",
+          day: "numeric",
+        })} · ${dateObj.toLocaleTimeString("en-GB", {
+          hour: "2-digit",
+          minute: "2-digit",
+        })}`
+      : "Date to be announced";
 
-  const timePart = dateObj.toLocaleTimeString("en-GB", {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-
-  const formattedDate = `${datePart} · ${timePart}`;
-
-  // Slut
+  //Slut
 
   return (
     <article className="w-full shrink-0 snap-center md:snap-start">
@@ -80,16 +80,22 @@ const Event = ({event}) => {
           <br />
 
           <motion.div className="absolute bottom-0 flex flex-col text-left gap-4 bg-black/65 p-4 min-h-[40%] translate-y-full transition-transform duration-300 group-hover:translate-y-0 group-data-[open=true]:translate-y-0 origin-bottom">
-            <h4 className="text-xl font-bold">{event.title}</h4>
+            <h4 className="text-xl font-bold">
+              {event.title || "Event title is coming"}
+            </h4>
 
-            <p className="text-left">{event.excerpt}</p>
+            <p className="text-left">
+              {event.excerpt || "Description is coming"}
+            </p>
           </motion.div>
         </div>
       </motion.div>
 
       <Link href={`/eventpage/${event.id}`} className="focus">
         <div className="bg-(--accent1) flex justify-between p-2">
-          <h4 className="text-foreground font-normal">{event.title}</h4>
+          <h4 className="text-foreground font-normal">
+            {event.title || "Event title is coming"}
+          </h4>
           <p>{formattedDate}</p>
         </div>
       </Link>
