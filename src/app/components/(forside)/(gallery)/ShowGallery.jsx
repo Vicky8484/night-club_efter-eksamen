@@ -4,9 +4,11 @@ import { useState, useEffect, useRef } from "react";
 import { motion } from "motion/react";
 
 const GalleryClient = ({ pictures }) => {
+  // --- State ---
   const [selectedIndex, setSelectedIndex] = useState(null);
-
   const modalRef = useRef(null);
+
+  // --- Next prev function
   const nextPicture = () => {
     setSelectedIndex((i) => (i + 1) % shownPictures.length);
   };
@@ -14,6 +16,7 @@ const GalleryClient = ({ pictures }) => {
     setSelectedIndex((i) => (i - 1 + shownPictures.length) % shownPictures.length);
   };
 
+  // --- Keyboard handling ---
   useEffect(() => {
     const handleKey = (e) => {
       if (e.key === "Escape") setSelectedIndex(null);
@@ -31,12 +34,14 @@ const GalleryClient = ({ pictures }) => {
     return () => window.removeEventListener("keydown", handleKey);
   }, [selectedIndex]);
 
+  // --- Focus handeling (modal) ---
   useEffect(() => {
     if (selectedIndex !== null) {
       modalRef.current?.focus();
     }
   }, [selectedIndex]);
 
+  // --- derived values ---
   const shownPictures = pictures.slice(0, 7);
   const selectedPicture = selectedIndex !== null ? shownPictures[selectedIndex] : null;
 
