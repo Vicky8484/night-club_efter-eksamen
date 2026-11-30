@@ -4,11 +4,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { BookTableForms } from "@/app/components/(forms)/schema/BookTablZodSchema";
 import { useEffect, useState, useRef } from "react";
 import { useTableStore } from "@/app/store/useTableStore";
-
 import SubmitBtn from "@/app/components/(knapper)/SubmitBtn";
 import EventDropdown from "@/app/components/(forms)/(dropdown)/DropDownMenu";
 
 export default function BookTableForm({ events, initialEventId }) {
+  // --- Form setup (RHF + zod) ---
   const formRef = useRef(null);
 
   const {
@@ -26,18 +26,24 @@ export default function BookTableForm({ events, initialEventId }) {
     },
   });
 
+  //--- Find valgte events ---
   const selectedEventId = watch("eventId");
   const selectedEvent = events.find((event) => String(event.id) === String(selectedEventId));
+
+  //--- Store state ---
   const setSelectedTable = useTableStore((state) => state.setSelectedTable);
   const selectedTable = useTableStore((state) => state.selectedTable);
   const setSelectedDate = useTableStore((state) => state.setSelectedDate);
   const setSelectedEventTitle = useTableStore((state) => state.setSelectedEventTitle);
 
+  // --- sync table-feltet fra storen ---
   useEffect(() => {
     if (selectedTable) {
       setValue("table", String(selectedTable));
     }
   }, [selectedTable, setValue]);
+
+  // --- Sync dato + titel fra event ---
   useEffect(() => {
     if (selectedEvent) {
       const dateOnly = selectedEvent.date.slice(0, 10);
@@ -47,6 +53,7 @@ export default function BookTableForm({ events, initialEventId }) {
     }
   }, [selectedEvent, setValue, setSelectedDate, setSelectedEventTitle]);
 
+  // --- scroll til form ved bord-valg ---
   useEffect(() => {
     if (selectedTable) {
       formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -54,6 +61,8 @@ export default function BookTableForm({ events, initialEventId }) {
   }, [selectedTable]);
 
   const [isSuccess, setIsSuccess] = useState(false);
+
+  //--- Reset efter success ---
   useEffect(() => {
     console.log("isSubmitSuccessful:", isSubmitSuccessful);
     if (isSuccess) {
@@ -71,8 +80,10 @@ export default function BookTableForm({ events, initialEventId }) {
     }
   }, [isSuccess, reset, selectedEventId, selectedEvent]);
 
+  //--- status state---
   const [status, setStatus] = useState(null);
 
+  //-- Submit handler ---
   const onSubmit = async (data) => {
     try {
       const res = await fetch("https://night-club-api-2026-1nvc.onrender.com/reservations", {
