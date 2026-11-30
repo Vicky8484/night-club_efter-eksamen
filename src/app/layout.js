@@ -1,6 +1,5 @@
 import {Ubuntu} from "next/font/google";
-import "./globals.css";
-import Footer from "@/app/components/(alle_sider)/Footer";
+import "@/app/globals.css";
 
 const ubuntu = Ubuntu({
   variable: "--font-ubuntu",
@@ -21,7 +20,6 @@ export default function RootLayout({children}) {
     <html lang="en" className={`${ubuntu.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <main>{children}</main>
-        <Footer />
       </body>
     </html>
   );

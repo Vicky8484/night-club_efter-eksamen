@@ -9,10 +9,6 @@ import TestimonialSEction from "@/app/components/(forside)/(testimonials)/Testim
 import SubscribeForm from "@/app/components/(forms)/SubscribeForm";
 
 export default async function Home() {
-  const testimonials = await fetch(
-    "https://night-club-api-2026-1nvc.onrender.com/testimonials",
-  ).then((r) => r.json());
-
   return (
     <>
       <Hero />
