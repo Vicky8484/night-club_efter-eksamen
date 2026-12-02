@@ -9,7 +9,7 @@ export default function BurgerDropDown({links, pathname}) {
     <Menu
       as="nav"
       aria-label="Hovednavigation"
-      className="relative z-1000 inline-block"
+      className="relative z-1000 inline-block md:hidden"
     >
       <MenuButton className="menuToggle" type="button" aria-label="Åbn menu">
         <ImMenu className="size-7" />
