@@ -3,6 +3,7 @@ import {motion} from "motion/react";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {ImMenu} from "react-icons/im";
+import BurgerDropDown from "../(dropdown)/BurgerDropDown";
 
 const Header = () => {
   const links = [
@@ -22,7 +23,7 @@ const Header = () => {
       <span className="full-bleed absolute bottom-0 right-0 w-10 h-10 bg-(--accent1) [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
 
       <header className="flex gap-4 justify-between items-center my-5">
-        <Link href="/" className="focus">
+        <Link href="/" className="focus z-10">
           <motion.img
             whileHover={{scale: 1.1}}
             whileTap={{scale: 0.95}}
@@ -31,16 +32,9 @@ const Header = () => {
           />
         </Link>
 
-        <button
-          className="menuToggle"
-          type="button"
-          popoverTarget="burgerMenu"
-          aria-label="Open or close menu"
-        >
-          <ImMenu className="size-7 transition-colors duration-300 ease-in-out hover:text-(--accent1) active:text-(--accent1) focus:text-(--accent1)" />
-        </button>
+        <BurgerDropDown links={links} pathname={pathname} />
 
-        <nav id="burgerMenu" popover="auto" aria-label="Side-navigation">
+        <nav className="hidden md:block" aria-label="Hovednavigation">
           <ul className="flex gap-6">
             {links.map((link) => {
               const isActive = pathname === link.href;
