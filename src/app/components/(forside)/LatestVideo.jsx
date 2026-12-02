@@ -18,36 +18,50 @@ const LatestVideo = () => {
           ref={scrollRef}
           className="hide-scrollbar scrollbar-none flex w-full snap-x snap-mandatory gap-4 overflow-x-auto"
         >
-          <video
-            aria-label="Nightclub crowd video"
-            className="block h-auto w-full shrink-0 snap-center md:snap-start"
-            poster="/assets/content-img/blog_full1.jpg"
-            controls
-            preload="none"
-          >
-            <source src="/assets/media/video-crowd.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-          <video
-            aria-label="Nightclub DJ video"
-            className="block h-auto w-full shrink-0 snap-center md:snap-start"
-            poster="/assets/content-img/blog_full1.jpg"
-            controls
-            preload="none"
-          >
-            <source src="/assets/media/video-dj-crowd2.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-          <video
-            aria-label="Nightclub lit video"
-            className="block h-auto w-full shrink-0 snap-center md:snap-start"
-            poster="/assets/content-img/blog_full1.jpg"
-            controls
-            preload="none"
-          >
-            <source src="/assets/media/video-dj-crowd1.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
+          <div className="flex w-full shrink-0 snap-start md:snap-center justify-center">
+            <video
+              aria-label="Nightclub crowd video"
+              className="block h-auto w-full shrink-0 max-w-200"
+              poster="/assets/content-img/blog_full1.jpg"
+              controls
+              preload="none"
+            >
+              <source src="/assets/media/video-crowd.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+
+          <div className="flex w-full shrink-0 snap-start md:snap-center justify-center">
+            <video
+              aria-label="Nightclub DJ video"
+              className="block h-auto w-full shrink-0 max-w-200"
+              poster="/assets/content-img/gallery1_big.jpg"
+              controls
+              preload="none"
+            >
+              <source
+                src="/assets/media/video-dj-crowd2.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+
+          <div className="flex w-full shrink-0 snap-start md:snap-center justify-center">
+            <video
+              aria-label="Nightclub lit video"
+              className="block h-auto w-full shrink-0 max-w-200"
+              poster="/assets/content-img/gallery2_big.jpg"
+              controls
+              preload="none"
+            >
+              <source
+                src="/assets/media/video-dj-crowd1.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </div>
         </div>
 
         <div className="flex gap-4 justify-center items-center">
