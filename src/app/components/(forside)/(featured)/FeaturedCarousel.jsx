@@ -29,20 +29,31 @@ const FeaturedCarousel = ({events}) => {
 
   // Slut
 
+  const oneEvent = events.length === 1;
+  const twoOrLess = events.length <= 2;
+
   return (
     <>
       <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className="relative flex w-full snap-x snap-mandatory gap-4 overflow-x-auto hide-scrollbar scrollbar-none featured:grid featured:grid-cols-2 md:grid md:overflow-visible md:snap-none"
+        className={`relative flex w-full snap-x snap-mandatory gap-4 overflow-x-auto hide-scrollbar scrollbar-none ${
+          oneEvent
+            ? "justify-center md:snap-none"
+            : "featured:grid featured:grid-cols-2 md:grid md:overflow-visible md:snap-none"
+        }`}
       >
         {events.map((event) => (
-          <FeaturedEvent key={event.id} event={event} />
+          <FeaturedEvent
+            key={event.id}
+            event={event}
+            className={oneEvent ? "max-w-130" : ""}
+          />
         ))}
       </div>
 
       <ActiveBtns
-        className="featured:hidden"
+        className={twoOrLess ? "featured:hidden" : ""}
         events={events}
         activeIndex={activeIndex}
         onSelect={handleSelect}

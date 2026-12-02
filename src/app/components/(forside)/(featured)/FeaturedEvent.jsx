@@ -18,7 +18,7 @@ const buttonVariants = {
   },
 };
 
-const Event = ({event}) => {
+const Event = ({event, className = ""}) => {
   const [cardIsOpen, setCardIsOpen] = useState(false);
 
   // Dato formattering
@@ -40,7 +40,9 @@ const Event = ({event}) => {
   //Slut
 
   return (
-    <article className="w-full shrink-0 snap-center md:snap-start">
+    <article
+      className={`w-full shrink-0 snap-center md:snap-start ${className}`}
+    >
       <motion.div
         animate={cardIsOpen ? "hover" : "rest"}
         onClick={() => setCardIsOpen((open) => !open)}
