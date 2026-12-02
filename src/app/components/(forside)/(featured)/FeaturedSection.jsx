@@ -5,7 +5,7 @@ const FeaturedSection = async () => {
   // Events fetch
 
   const response = await fetch(
-    "https://night-club-api-2026-1nvc.onrender.com/events",
+    "https://night-club-api-2026-1nvc.onrender.com/events?isFeatured=true",
     {
       cache: "no-store",
     },
@@ -15,8 +15,7 @@ const FeaturedSection = async () => {
     throw new Error(`Kunne ikke hente events: ${response.status}`);
   }
 
-  const events = await response.json();
-  const featuredEvents = events.filter((event) => event.isFeatured);
+  const featuredEvents = await response.json();
 
   return (
     <section className="full-bleed relative isolate py-(--big-block-space)">
