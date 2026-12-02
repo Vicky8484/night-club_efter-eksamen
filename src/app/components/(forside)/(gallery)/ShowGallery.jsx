@@ -88,7 +88,9 @@ const GalleryClient = ({ pictures }) => {
             <button
               onClick={(e) => {
                 e.stopPropagation();
+
                 nextPicture();
+                console.log(nextPicture);
               }}
               aria-label="Next image"
               className="z-10 focus group absolute right-2 top-1/2 -translate-y-1/2 border-2 w-10 h-10 p-2 flex items-center justify-center"
