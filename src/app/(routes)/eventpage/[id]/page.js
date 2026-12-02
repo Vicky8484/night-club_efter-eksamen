@@ -4,6 +4,7 @@ import MiniHero from "@/app/components/(alle_sider)/MiniHero";
 import Header from "@/app/components/(alle_sider)/Header";
 import GradientBtn from "@/app/components/(knapper)/GradientBtn";
 import {LoadingUI} from "@/app/components/(loading_ui)/LoadingUIEvents";
+import {hyphenateSync} from "hyphen/en";
 
 import Image from "next/image";
 
@@ -81,7 +82,9 @@ export default async function BookTable({params}) {
           className="full-bleed w-full object-cover aspect-16/4"
         />
         <article className="gap-4">
-          <h1 className="text-[clamp(3rem,4vw,4rem)]">{event.title}</h1>
+          <h1 lang="en" className="text-[clamp(3rem,4vw,4rem)] mb-4">
+            {hyphenateSync(event.title)}
+          </h1>
 
           <div className="flex flex-wrap gap-2 mb-4">
             <p className="bg-(--subtle) text-foreground py-1 px-3 rounded-full">

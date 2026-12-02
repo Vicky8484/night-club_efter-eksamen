@@ -10,6 +10,7 @@
   "dependencies": {
     "@headlessui/react": "^2.2.10",
     "@hookform/resolvers": "^7.0.9",
+    "hyphen": "^1.14.1",
     "motion": "^14.14.0",
     "next": "16.4.6",
     "react": "19.3.0",
