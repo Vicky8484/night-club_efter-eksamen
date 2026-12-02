@@ -1,32 +1,32 @@
 "use client";
-import { useTableStore } from "@/app/store/useTableStore";
+import {useTableStore} from "@/app/store/useTableStore";
 
-const BookTable = ({ reservations }) => {
+const BookTable = ({reservations}) => {
   const setSelectedTable = useTableStore((state) => state.setSelectedTable);
   const selectedDate = useTableStore((state) => state.selectedDate);
   const selectedTable = useTableStore((state) => state.selectedTable);
   const tables = [
-    { number: 1, type: "small" },
-    { number: 2, type: "small" },
-    { number: 3, type: "medium" },
-    { number: 4, type: "small" },
-    { number: 5, type: "large" },
-    { number: 6, type: "small" },
-    { number: 7, type: "small" },
-    { number: 8, type: "medium" },
-    { number: 9, type: "small" },
-    { number: 10, type: "large" },
-    { number: 11, type: "small" },
-    { number: 12, type: "small" },
-    { number: 13, type: "medium" },
-    { number: 14, type: "small" },
-    { number: 15, type: "large" },
+    {number: 1, type: "small"},
+    {number: 2, type: "small"},
+    {number: 3, type: "medium"},
+    {number: 4, type: "small"},
+    {number: 5, type: "large"},
+    {number: 6, type: "small"},
+    {number: 7, type: "small"},
+    {number: 8, type: "medium"},
+    {number: 9, type: "small"},
+    {number: 10, type: "large"},
+    {number: 11, type: "small"},
+    {number: 12, type: "small"},
+    {number: 13, type: "medium"},
+    {number: 14, type: "small"},
+    {number: 15, type: "large"},
   ];
 
   const groups = [
-    { type: "small", label: "Table for 4" },
-    { type: "medium", label: "Table for 6" },
-    { type: "large", label: "Table for 8" },
+    {type: "small", label: "Table for 4"},
+    {type: "medium", label: "Table for 6"},
+    {type: "large", label: "Table for 8"},
   ];
   const tableImages = {
     small: "/assets/icon/table1.svg",
@@ -38,29 +38,43 @@ const BookTable = ({ reservations }) => {
     medium: "/assets/icon/table2copy.svg",
     large: "/assets/icon/table3copy.svg",
   };
-  const numberOffset = {
-    small: "-translate-x-11 ",
-    medium: "-translate-x-6",
-    large: "",
-  };
+
   console.log(reservations);
   return (
     <>
-      <section className="hidden md:grid grid-cols-5 gap-4">
+      <section className="hidden md:grid grid-cols-5 gap-4 justify-start items-start">
         {tables.map((table) => {
-          const isBooked = reservations.some((res) => res.table === String(table.number) && res.date.slice(0, 10) === selectedDate);
+          const isBooked = reservations.some(
+            (res) =>
+              res.table === String(table.number) &&
+              res.date.slice(0, 10) === selectedDate,
+          );
           const isSelected = selectedTable === table.number;
           return (
             <button
               type="button"
-              className={`relative ${isBooked ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
+              className={`group relative w-full justify-center ${isBooked ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
               key={table.number}
               onClick={() => {
                 if (!isBooked) setSelectedTable(table.number);
               }}
             >
-              <img src={!isSelected ? tableImages[table.type] : PinktableImages[table.type]} alt={`Table ${table.number}`} />
-              <span className={`absolute inset-0 flex items-center justify-center ${numberOffset[table.type]}`}>{table.number}</span>
+              <div className="relative inline-block items-center justify-center">
+                <img
+                  className="block h-32 w-auto max-w-full"
+                  src={
+                    !isSelected
+                      ? tableImages[table.type]
+                      : PinktableImages[table.type]
+                  }
+                  alt={`Table ${table.number}`}
+                />
+                <span
+                  className={`absolute inset-0 flex items-center justify-center`}
+                >
+                  {table.number}
+                </span>
+              </div>
             </button>
           );
         })}
@@ -74,7 +88,11 @@ const BookTable = ({ reservations }) => {
               {tables
                 .filter((table) => table.type === group.type)
                 .map((table) => {
-                  const isBooked = reservations.some((res) => res.table === String(table.number) && res.date.slice(0, 10) === selectedDate);
+                  const isBooked = reservations.some(
+                    (res) =>
+                      res.table === String(table.number) &&
+                      res.date.slice(0, 10) === selectedDate,
+                  );
                   return (
                     <button
                       type="button"
@@ -84,8 +102,13 @@ const BookTable = ({ reservations }) => {
                       }}
                       className={`relative ${isBooked ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
                     >
-                      <img src="/assets/table/TableMobile.svg" alt={`Table ${table.number}`} />
-                      <span className="absolute inset-0 flex items-center justify-center">{table.number}</span>
+                      <img
+                        src="/assets/table/TableMobile.svg"
+                        alt={`Table ${table.number}`}
+                      />
+                      <span className="absolute inset-0 flex items-center justify-center">
+                        {table.number}
+                      </span>
                     </button>
                   );
                 })}
