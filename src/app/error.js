@@ -2,7 +2,7 @@
 
 export default function Error({error, reset}) {
   return (
-    <>
+    <div className="full-bleed">
       <div className="mx-auto flex min-h-[70vh] w-full max-w-4xl flex-col items-center justify-center gap-8 px-6 py-16 text-center">
         <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-7xl">
           We're experiencing technical difficulties
@@ -19,6 +19,6 @@ export default function Error({error, reset}) {
           Try again
         </button>
       </div>
-    </>
+    </div>
   );
 }
