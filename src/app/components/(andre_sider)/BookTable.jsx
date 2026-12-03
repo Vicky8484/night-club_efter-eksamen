@@ -35,7 +35,7 @@ const BookTable = ({ reservations }) => {
   };
 
   const MobilePink = {
-    table: "/assets/table/TableMobile copy.svg",
+    table: "/assets/table/pinkMobile.svg",
   };
   const PinktableImages = {
     small: "/assets/icon/table1copy.svg",
@@ -77,6 +77,7 @@ const BookTable = ({ reservations }) => {
                 .filter((table) => table.type === group.type)
                 .map((table) => {
                   const isBooked = reservations.some((res) => res.table === String(table.number) && res.date.slice(0, 10) === selectedDate);
+                  const isSelected = selectedTable === table.number;
                   return (
                     <button
                       type="button"
@@ -86,7 +87,7 @@ const BookTable = ({ reservations }) => {
                       }}
                       className={`relative ${isBooked ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
                     >
-                      <img src="/assets/table/TableMobile.svg" alt={`Table ${table.number}`} />
+                      <img src={!isSelected ? "/assets/table/TableMobile.svg" : "/assets/table/pinkMobile.svg"} alt={`Table ${table.number}`} />
                       <span className="absolute inset-0 flex items-center justify-center">{table.number}</span>
                     </button>
                   );
