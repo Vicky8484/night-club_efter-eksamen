@@ -3,7 +3,7 @@ import {Suspense} from "react";
 import Header from "@/app/components/(alle_sider)/Header";
 import EventsData from "@/app/components/(events_listevisning)/EventsData";
 import MiniHero from "@/app/components/(alle_sider)/MiniHero";
-import {LoadingUI} from "@/app/components/(loading_ui)/LoadingUIEvents";
+import {LoadingUI} from "@/app/components/(loading_ui)/LoadingUI";
 
 export default function EventsList() {
   return (

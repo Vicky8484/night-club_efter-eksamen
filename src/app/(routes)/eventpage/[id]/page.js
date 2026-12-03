@@ -3,7 +3,6 @@ import CommentForm from "@/app/components/(forms)/CommentForm";
 import MiniHero from "@/app/components/(alle_sider)/MiniHero";
 import Header from "@/app/components/(alle_sider)/Header";
 import GradientBtn from "@/app/components/(knapper)/GradientBtn";
-import {LoadingUI} from "@/app/components/(loading_ui)/LoadingUIEvents";
 import {hyphenateSync} from "hyphen/en";
 
 import Image from "next/image";
@@ -17,13 +16,11 @@ export default async function BookTable({params}) {
 
   const {id} = await params;
 
-  // Events fetch
+  //
 
   const response = await fetch(
     `https://night-club-api-2026-1nvc.onrender.com/events/${encodeURIComponent(id)}`,
-    {
-      cache: "no-store",
-    },
+    {cache: "no-store"},
   );
 
   if (!response.ok) {
@@ -32,7 +29,7 @@ export default async function BookTable({params}) {
 
   const event = await response.json();
 
-  // Kommentarer fetch
+  //
 
   const commentsResponse = await fetch(
     `https://night-club-api-2026-1nvc.onrender.com/comments?eventId=${event.id}`,
@@ -44,8 +41,6 @@ export default async function BookTable({params}) {
   }
 
   const comments = await commentsResponse.json();
-
-  // Dato og tidpunkt formatering
 
   // Kodestykke kopieret fra Copilot output
 

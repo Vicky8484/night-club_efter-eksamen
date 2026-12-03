@@ -7,3 +7,7 @@ export const SubscribeSchema = z.object({
     .min(1, "Please enter your email address")
     .pipe(z.email("Please enter a valid email")),
 });
+
+export const initialSubscribe = {
+  email: "",
+};

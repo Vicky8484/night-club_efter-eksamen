@@ -12,7 +12,11 @@ export default async function Book({ searchParams }) {
       <BookTableHero />
       <section className="flex flex-col gap-(--big-block-space) py-(--big-block-space)">
         <BookTable reservations={reservations} />
-        <BookTableForm events={events} reservations={reservations} initialEventId={eventId} />
+        <BookTableForm
+          events={events}
+          reservations={reservations}
+          initialEventId={eventId}
+        />
       </section>
     </>
   );

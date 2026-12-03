@@ -1,4 +1,4 @@
-import {LoadingUI} from "@/app/components/(loading_ui)/LoadingUIEvents";
+import {LoadingUI} from "@/app/components/(loading_ui)/LoadingUI";
 
 export default function Loading() {
   return (
