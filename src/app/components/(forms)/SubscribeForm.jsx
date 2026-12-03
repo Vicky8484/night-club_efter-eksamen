@@ -1,11 +1,20 @@
 "use client";
 
-import {useActionState, useEffect, useState, startTransition} from "react";
+import {
+  useActionState,
+  useEffect,
+  useRef,
+  useState,
+  startTransition,
+} from "react";
 import {postSubscribe} from "@/app/actions/actions";
 
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
-import {SubscribeSchema} from "@/app/components/(forms)/schema/subscribeSchema";
+import {
+  SubscribeSchema,
+  initialSubscribe,
+} from "@/app/components/(forms)/schema/subscribeSchema";
 
 import BorderBlockBtn from "@/app/components/(knapper)/BorderBlockBtn";
 import Title from "@/app/components/(alle_sider)/Title";
@@ -26,10 +35,11 @@ const SubscribeForm = () => {
     handleSubmit,
     reset,
     clearErrors,
+    getValues,
     formState: {errors},
   } = useForm({
     resolver: zodResolver(SubscribeSchema),
-    defaultValues: {email: ""},
+    defaultValues: initialSubscribe,
     mode: "onSubmit",
     reValidateMode: "onSubmit",
   });
@@ -49,13 +59,16 @@ const SubscribeForm = () => {
 
   const [notificationKey, setNotificationKey] = useState(0);
 
+  const formRef = useRef(null);
+
   useEffect(() => {
     if (state.success === null) return;
 
     setNotificationKey((previous) => previous + 1);
 
     if (state.success) {
-      reset({email: ""});
+      reset(initialSubscribe);
+      formRef.current?.reset();
     }
   }, [state, reset]);
 
@@ -70,6 +83,7 @@ const SubscribeForm = () => {
       </p>
 
       <form
+        ref={formRef}
         onSubmit={handleSubmit(onSubmit)}
         className="flex items-end justify-center mt-4"
       >
@@ -83,6 +97,7 @@ const SubscribeForm = () => {
               className="border-2 md:border-b-2 md:border-x-0 md:border-t-0 border-white p-3 md:px-3 md:py-0 w-full md:min-w-80 focus:outline-none focus:border-(--accent1) transition-colors duration-800 ease-in-out"
               placeholder="Enter Your Email"
               type="email"
+              autoComplete="off"
               id="email"
             />
             <BorderBlockBtn
@@ -104,7 +119,7 @@ const SubscribeForm = () => {
         </label>
       </form>
 
-      {state.message && (
+      {!isPending && state.message && (
         <p
           key={notificationKey}
           role={state.success ? "status" : "alert"}
