@@ -5,8 +5,6 @@ import {Comment} from "@/app/components/(forms)/schema/commentSchema";
 import {SubscribeSchema} from "@/app/components/(forms)/schema/subscribeSchema";
 import * as z from "zod";
 
-// server action for at indsende kommentarer
-
 const postComment = async (prevState, formData) => {
   const eventId = formData.get("eventId");
   const ownerId = formData.get("ownerId");
@@ -58,8 +56,6 @@ const postComment = async (prevState, formData) => {
   }
 };
 
-// sever action for at slette kommentarer
-
 export async function deleteComment(commentId, eventId, ownerId) {
   try {
     const commentResponse = await fetch(
@@ -98,8 +94,6 @@ export async function deleteComment(commentId, eventId, ownerId) {
     };
   }
 }
-
-// server action for at indsende email til nyhedsbrev
 
 export async function postSubscribe(prevState, formData) {
   const result = SubscribeSchema.safeParse({

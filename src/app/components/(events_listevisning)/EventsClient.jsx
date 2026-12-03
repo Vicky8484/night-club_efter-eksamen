@@ -5,8 +5,6 @@ import BilledTekst from "@/app/components/(events_listevisning)/BilledTekstEvent
 import Pagination from "@/app/components/(events_listevisning)/PaginationClient";
 
 export default function EventsClient({events}) {
-  // Pagination
-
   const eventsPerPage = 3;
   const [currentPage, setCurrentPage] = useState(1);
 

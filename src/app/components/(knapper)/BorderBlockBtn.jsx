@@ -18,8 +18,6 @@ const BorderBlockBtn = ({
   type = "button",
   disabled = false,
 }) => {
-  // Knap indeni knap
-
   const content = (
     <span
       className={`block border-y-2 border-white p-2 px-4

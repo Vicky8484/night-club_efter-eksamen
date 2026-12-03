@@ -4,8 +4,6 @@ import {useEffect, useState} from "react";
 import {scrollX} from "@/app/scroll";
 
 const ScrollBtns = ({scrollRef}) => {
-  // States
-
   const [canScrollBack, setCanScrollBack] = useState(false);
   const [canScrollForward, setCanScrollForward] = useState(false);
 

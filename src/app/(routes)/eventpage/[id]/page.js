@@ -16,8 +16,6 @@ export default async function BookTable({params}) {
 
   const {id} = await params;
 
-  //
-
   const response = await fetch(
     `https://night-club-api-2026-1nvc.onrender.com/events/${encodeURIComponent(id)}`,
     {cache: "no-store"},
@@ -28,8 +26,6 @@ export default async function BookTable({params}) {
   }
 
   const event = await response.json();
-
-  //
 
   const commentsResponse = await fetch(
     `https://night-club-api-2026-1nvc.onrender.com/comments?eventId=${event.id}`,

@@ -21,8 +21,7 @@ const buttonVariants = {
 const Event = ({event, className = ""}) => {
   const [cardIsOpen, setCardIsOpen] = useState(false);
 
-  // Dato formattering
-  // Kodestykke kopieret fra Gemini output
+  // Kodestykke kopieret fra Gemini output - samme som i BilledTekstEVent
 
   const dateObj = event?.date ? new Date(event.date) : null;
 
