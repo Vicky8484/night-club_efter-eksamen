@@ -35,9 +35,6 @@ const BookTable = ({ reservations }) => {
     large: "/assets/icon/table3.svg",
   };
 
-  const MobilePink = {
-    table: "/assets/table/pinkMobile.svg",
-  };
   const PinktableImages = {
     small: "/assets/icon/table1copy.svg",
     medium: "/assets/icon/table2copy.svg",
