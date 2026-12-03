@@ -60,8 +60,6 @@ export default function ContactUsForm() {
     }
   };
 
-  // Notification key til fejl-/succesmeddelelse
-
   const [notificationKey, setNotificationKey] = useState(0);
 
   useEffect(() => {

@@ -1,19 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  /* Farver */
-
   --background: oklch(14% 0 0);
   --text: oklch(100% 0 0);
   --accent1: oklch(65.346% 0.24194 9.256);
   --accent2: oklch(55.9% 0.235 329.1);
   --subtle: oklch(34.1% 0 0);
 
-  /* Relative farver */
-
   --color-accent-hover: oklch(from var(--accent1) calc(l + 0.09) c h);
-
-  /* Gradients */
 
   --gradient: linear-gradient(
     -200deg,
@@ -25,8 +19,6 @@
     oklch(55.9% 0.235 329.1),
     oklch(65.3% 0.242 9.3)
   );
-
-  /* Border gradients */
 
   --border-gradient: linear-gradient(
     20deg,
@@ -48,8 +40,6 @@
     #ffffffd4
   );
 
-  /* Disabled- og hover border gradients */
-
   --disabled-border-gradient: linear-gradient(
     20deg,
     var(--subtle),
@@ -63,8 +53,6 @@
     transparent,
     var(--accent1) 360deg
   );
-
-  /* Spaces */
 
   --big-block-space: 4rem;
 }
@@ -147,8 +135,6 @@ h3 {
   }
 }
 
-/* Scroll frem og tilbage knapper */
-
 .scroll-btn {
   border-image: var(--border-gradient) 1;
 
@@ -160,8 +146,6 @@ h3 {
     border-image: var(--disabled-border-gradient) 1;
   }
 }
-
-/* Timed succes/fejl meddelelse */
 
 .timedMessageBox {
   animation: inAndOut 5s ease-in forwards;
@@ -187,8 +171,6 @@ h3 {
     animation: none;
   }
 }
-
-/*loading animation*/
 
 .loading-bar-fill {
   width: 0;
@@ -222,8 +204,6 @@ h3 {
     background-color: oklch(42.09% 0.19352 328.352);
   }
 }
-
-/* Burger menu med Popover API */
 
 #burgerMenu ul {
   display: flex;
@@ -279,8 +259,6 @@ h3 {
     gap: 1.5rem;
   }
 }
-
-/* Focus */
 
 .focus:focus {
   outline: none;

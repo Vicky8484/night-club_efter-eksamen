@@ -12,8 +12,6 @@ const backgrounds = [
 ];
 
 const Hero = () => {
-  // States
-
   const [backgroundIndex, setBackgroundIndex] = useState(0);
   const [hasLoadedBackground, setHasLoadedBackground] = useState(false);
   const [showTagline, setShowTagline] = useState(false);

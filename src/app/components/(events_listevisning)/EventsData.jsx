@@ -1,8 +1,6 @@
 import EventsClient from "@/app/components/(events_listevisning)/EventsClient";
 
 const EventsData = async () => {
-  // Events fetch
-
   const response = await fetch(
     "https://night-club-api-2026-1nvc.onrender.com/events",
     {

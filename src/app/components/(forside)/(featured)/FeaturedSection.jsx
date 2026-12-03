@@ -2,8 +2,6 @@ import Title from "@/app/components/(alle_sider)/Title";
 import FeaturedCarousel from "./FeaturedCarousel";
 
 const FeaturedSection = async () => {
-  // Events fetch
-
   const response = await fetch(
     "https://night-club-api-2026-1nvc.onrender.com/events?isFeatured=true",
     {
