@@ -2,7 +2,6 @@
 import {motion} from "motion/react";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
-import {ImMenu} from "react-icons/im";
 import BurgerDropDown from "../(dropdown)/BurgerDropDown";
 
 const Header = () => {
