@@ -6,7 +6,6 @@ import { FaPlay, FaPause, FaVolumeUp, FaBackward, FaForward, FaRandom } from "re
 import AlbumScroll from "@/app/components/(forside)/(night_club_track)/AlbumScroll";
 
 const MusicPlayer = () => {
-  // --- Refs + state ---
   const audioRef = useRef(null);
 
   const [isPlaying, setIsPlaying] = useState(false);
@@ -14,7 +13,7 @@ const MusicPlayer = () => {
   const [duration, setDuration] = useState(0);
 
   const [volume, setVolume] = useState(1);
-  // --- Tracks Data ---
+
   const tracks = [
     {
       name: "euphoria",
@@ -44,14 +43,12 @@ const MusicPlayer = () => {
   ];
   const [currentTrack, setCurrentTrack] = useState(tracks[0]);
 
-  // --- Helper: format time ---
   const formatTime = (seconds) => {
     const mins = Math.floor(seconds / 60);
     const secs = Math.floor(seconds % 60);
     return `${mins}:${secs.toString().padStart(2, "0")}`;
   };
 
-  // --- Playback-kontrol ---
   const togglePlay = () => {
     if (isPlaying) {
       audioRef.current.pause();
@@ -70,7 +67,7 @@ const MusicPlayer = () => {
     audioRef.current.currentTime = newTime;
     setCurrentTime(newTime);
   };
-  // --- Track navigation ---
+
   const nextTrack = () => {
     const currentIndex = tracks.findIndex((t) => t.name === currentTrack.name);
     const next = (currentIndex + 1) % tracks.length;
@@ -86,7 +83,6 @@ const MusicPlayer = () => {
     setCurrentTrack(tracks[randomIndex]);
   };
 
-  // --- Auto-play ---
   useEffect(() => {
     if (isPlaying) {
       audioRef.current.play();
