@@ -1,5 +1,6 @@
 "use client";
 import { useTableStore } from "@/app/store/useTableStore";
+import { useEffect } from "react";
 
 const BookTable = ({ reservations }) => {
   const setSelectedTable = useTableStore((state) => state.setSelectedTable);
@@ -43,7 +44,16 @@ const BookTable = ({ reservations }) => {
     large: "/assets/icon/table3copy.svg",
   };
 
-  console.log(reservations);
+  useEffect(() => {
+    if (!selectedTable) return;
+
+    const tableisbooked = reservations.some((res) => res.table === String(selectedTable) && res.date.slice(0, 10) === selectedDate);
+
+    if (tableisbooked) {
+      setSelectedTable(null);
+    }
+  }, [selectedDate]);
+
   return (
     <>
       <section className="hidden md:grid grid-cols-5 gap-4 justify-start items-start">
