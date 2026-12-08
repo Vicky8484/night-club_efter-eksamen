@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  useActionState,
-  useEffect,
-  useRef,
-  useState,
-  startTransition,
-} from "react";
+import {useActionState, useEffect, useState, startTransition} from "react";
 import {postSubscribe} from "@/app/actions/actions";
 
 import {useForm} from "react-hook-form";
@@ -29,9 +23,8 @@ const SubscribeForm = () => {
   const {
     register,
     handleSubmit,
-    reset,
     clearErrors,
-    getValues,
+    setValue,
     formState: {errors},
   } = useForm({
     resolver: zodResolver(SubscribeSchema),
@@ -53,18 +46,15 @@ const SubscribeForm = () => {
 
   const [notificationKey, setNotificationKey] = useState(0);
 
-  const formRef = useRef(null);
-
   useEffect(() => {
     if (state.success === null) return;
 
     setNotificationKey((previous) => previous + 1);
 
     if (state.success) {
-      reset(initialSubscribe);
-      formRef.current?.reset();
+      setValue("email", "", {shouldValidate: false, shouldDirty: false});
     }
-  }, [state, reset]);
+  }, [state, setValue]);
 
   const emailError = errors.email?.message;
 
@@ -77,7 +67,6 @@ const SubscribeForm = () => {
       </p>
 
       <form
-        ref={formRef}
         onSubmit={handleSubmit(onSubmit)}
         className="flex items-end justify-center mt-4"
       >
@@ -85,9 +74,7 @@ const SubscribeForm = () => {
           <p className="sr-only">Your email address</p>
           <div className="flex flex-col md:flex-row gap-3 w-full">
             <input
-              {...register("email", {
-                onChange: () => clearErrors("email"),
-              })}
+              {...register("email")}
               className="border-2 md:border-b-2 md:border-x-0 md:border-t-0 border-white p-3 md:px-3 md:py-0 w-full md:min-w-80 focus:outline-none focus:border-(--accent1) transition-colors duration-800 ease-in-out"
               placeholder="Enter Your Email"
               type="email"
