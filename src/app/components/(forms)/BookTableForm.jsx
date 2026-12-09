@@ -32,6 +32,7 @@ export default function BookTableForm({ events, initialEventId }) {
   const selectedTable = useTableStore((state) => state.selectedTable);
   const setSelectedDate = useTableStore((state) => state.setSelectedDate);
   const setSelectedEventTitle = useTableStore((state) => state.setSelectedEventTitle);
+  const addBookedTable = useTableStore((state) => state.addBookedTable);
 
   const [status, setStatus] = useState(null);
   const [submits, setSubmit] = useState(0);
@@ -89,6 +90,7 @@ export default function BookTableForm({ events, initialEventId }) {
       });
 
       setSelectedTable(null);
+      addBookedTable({ table: String(data.table), date: data.date });
     } catch (error) {
       setIsSuccess(false);
       setStatus("Your reservation failed :( try again");

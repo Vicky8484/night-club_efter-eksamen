@@ -6,6 +6,7 @@ const BookTable = ({ reservations }) => {
   const setSelectedTable = useTableStore((state) => state.setSelectedTable);
   const selectedDate = useTableStore((state) => state.selectedDate);
   const selectedTable = useTableStore((state) => state.selectedTable);
+  const justbookedtable = useTableStore((state) => state.justbookedtable);
   const tables = [
     { number: 1, type: "small" },
     { number: 2, type: "small" },
@@ -44,7 +45,7 @@ const BookTable = ({ reservations }) => {
   useEffect(() => {
     if (!selectedTable) return;
 
-    const tableisbooked = reservations.some((res) => res.table === String(selectedTable) && res.date.slice(0, 10) === selectedDate);
+    const tableisbooked = reservations.some((res) => res.table === String(selectedTable) && res.date.slice(0, 10) === selectedDate) || justbookedtable.some((bok) => bok.table === String(selectedTable) && bok.date === selectedDate);
 
     if (tableisbooked) {
       setSelectedTable(null);
@@ -55,7 +56,7 @@ const BookTable = ({ reservations }) => {
     <>
       <section className="hidden md:grid grid-cols-5 gap-4 justify-start items-start">
         {tables.map((table) => {
-          const isBooked = reservations.some((res) => res.table === String(table.number) && res.date.slice(0, 10) === selectedDate);
+          const isBooked = reservations.some((res) => res.table === String(table.number) && res.date.slice(0, 10) === selectedDate) || justbookedtable.some((bok) => bok.table === String(table.number) && bok.date === selectedDate);
           const isSelected = selectedTable === table.number;
           return (
             <button
@@ -83,7 +84,7 @@ const BookTable = ({ reservations }) => {
               {tables
                 .filter((table) => table.type === group.type)
                 .map((table) => {
-                  const isBooked = reservations.some((res) => res.table === String(table.number) && res.date.slice(0, 10) === selectedDate);
+                  const isBooked = reservations.some((res) => res.table === String(table.number) && res.date.slice(0, 10) === selectedDate) || justbookedtable.some((bok) => bok.table === String(table.number) && bok.date === selectedDate);
                   const isSelected = selectedTable === table.number;
                   return (
                     <button
