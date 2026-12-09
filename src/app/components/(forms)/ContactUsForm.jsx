@@ -88,7 +88,9 @@ export default function ContactUsForm() {
           {errors.name && (
             <p
               role="alert"
-              className="timedMessageBox mt-2 rounded p-3 w-full flex mx-auto justify-center items-center text-center bg-red-400 text-foreground"
+              className="rounded-b p-2 w-full
+         flex mx-auto justify-center items-center text-center
+        bg-red-400 text-foreground"
             >
               {errors.name.message}
             </p>
@@ -111,7 +113,9 @@ export default function ContactUsForm() {
           {errors.email && (
             <p
               role="alert"
-              className="timedMessageBox mt-2 rounded p-3 w-full flex mx-auto justify-center items-center text-center bg-red-400 text-foreground"
+              className="rounded-b p-2 w-full
+         flex mx-auto justify-center items-center text-center
+        bg-red-400 text-foreground"
             >
               {errors.email.message}
             </p>
@@ -134,7 +138,9 @@ export default function ContactUsForm() {
           {errors.content && (
             <p
               role="alert"
-              className="timedMessageBox mt-2 rounded p-3 w-full flex mx-auto justify-center items-center text-center bg-red-400 text-foreground"
+              className="rounded-b p-2 w-full
+         flex mx-auto justify-center items-center text-center
+        bg-red-400 text-foreground"
             >
               {errors.content.message}
             </p>

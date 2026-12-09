@@ -68,7 +68,12 @@ const CommentForm = ({eventId}) => {
     const error = errors[fieldName]?.message;
 
     return error ? (
-      <p role="alert" className="text-red-700 bg-red-50 p-2">
+      <p
+        role="alert"
+        className="rounded-b p-2 w-full
+         flex mx-auto justify-center items-center text-center
+        bg-red-400 text-foreground"
+      >
         {error}
       </p>
     ) : null;
