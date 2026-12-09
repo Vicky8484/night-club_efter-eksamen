@@ -44,7 +44,11 @@ const CommentForm = ({eventId}) => {
     formState: {errors},
   } = useForm({
     resolver: zodResolver(Comment),
-    defaultValues: initialComment,
+    defaultValues: {
+      commentname: "",
+      commentemail: "",
+      commenttext: "",
+    },
   });
 
   function onSubmit(data) {
@@ -62,8 +66,6 @@ const CommentForm = ({eventId}) => {
     });
   }
 
-  const formRef = useRef(null);
-
   function showFieldError(fieldName) {
     const error = errors[fieldName]?.message;
 
@@ -79,6 +81,7 @@ const CommentForm = ({eventId}) => {
     ) : null;
   }
 
+  const [formKey, setFormKey] = useState(0);
   const [notificationKey, setNotificationKey] = useState(0);
 
   useEffect(() => {
@@ -87,17 +90,17 @@ const CommentForm = ({eventId}) => {
     setNotificationKey((previous) => previous + 1);
 
     if (state.success) {
-      formRef.current?.reset();
-      reset(initialComment);
+      reset();
+      setFormKey((previous) => previous + 1);
     }
-  }, [state, reset]);
+  }, [state]);
 
   return (
     <section className="full-bleed pb-(--big-block-space)">
       <h1 className="text-3xl pb-6">LEAVE A COMMENT</h1>
 
       <form
-        ref={formRef}
+        key={`form-${formKey}`}
         onSubmit={handleSubmit(onSubmit)}
         className="flex flex-col gap-5 text-black"
       >
