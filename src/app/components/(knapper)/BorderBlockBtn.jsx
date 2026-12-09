@@ -21,7 +21,7 @@ const BorderBlockBtn = ({
   const innerContent = (
     <>
       <span
-        className={`block border-y-2 border-white p-2 px-4 text-white transition-colors duration-75 group-hover:text-(--accent1) group-active:text-(--accent1) ${
+        className={`block border-y-2 border-white p-2 px-4 text-white transition-colors duration-75 hover:text-(--accent1) group-active:text-(--accent1) ${
           disabled ? "opacity-50" : ""
         }`}
       >
