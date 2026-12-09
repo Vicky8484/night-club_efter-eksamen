@@ -40,7 +40,7 @@ const BorderBlockBtn = ({
     </>
   );
 
-  const sharedClasses = `focus group relative inline-block ${
+  const sharedClasses = `focus group relative inline-block text-center ${
     disabled ? "cursor-not-allowed" : "cursor-pointer"
   } ${className}`;
 
