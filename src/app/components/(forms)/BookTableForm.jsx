@@ -17,7 +17,7 @@ export default function BookTableForm({events, initialEventId}) {
     setValue,
     watch,
     reset,
-    formState: { errors },
+    formState: {errors},
   } = useForm({
     resolver: zodResolver(BookTableForms),
     defaultValues: {
@@ -33,7 +33,9 @@ export default function BookTableForm({events, initialEventId}) {
   const setSelectedTable = useTableStore((state) => state.setSelectedTable);
   const selectedTable = useTableStore((state) => state.selectedTable);
   const setSelectedDate = useTableStore((state) => state.setSelectedDate);
-  const setSelectedEventTitle = useTableStore((state) => state.setSelectedEventTitle);
+  const setSelectedEventTitle = useTableStore(
+    (state) => state.setSelectedEventTitle,
+  );
   const addBookedTable = useTableStore((state) => state.addBookedTable);
 
   const [status, setStatus] = useState(null);
@@ -66,11 +68,14 @@ export default function BookTableForm({events, initialEventId}) {
     setSubmit((n) => n + 1);
 
     try {
-      const res = await fetch("https://night-club-api-2026-1nvc.onrender.com/reservations", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
+      const res = await fetch(
+        "https://night-club-api-2026-1nvc.onrender.com/reservations",
+        {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(data),
+        },
+      );
 
       if (!res.ok) {
         const result = await res.json();
@@ -95,7 +100,7 @@ export default function BookTableForm({events, initialEventId}) {
       });
 
       setSelectedTable(null);
-      addBookedTable({ table: String(data.table), date: data.date });
+      addBookedTable({table: String(data.table), date: data.date});
     } catch (error) {
       setIsSuccess(false);
       setStatus("Your reservation failed :( try again");
@@ -108,9 +113,21 @@ export default function BookTableForm({events, initialEventId}) {
         <label className="sr-only" htmlFor="eventId">
           Choose an Event
         </label>
-        <Controller name="eventId" control={control} render={({ field }) => <EventDropdown events={events} value={field.value} onChange={field.onChange} />} />
+        <Controller
+          name="eventId"
+          control={control}
+          render={({field}) => (
+            <EventDropdown
+              events={events}
+              value={field.value}
+              onChange={field.onChange}
+            />
+          )}
+        />
         {errors.eventId && <p>{errors.eventId.message}</p>}
-        {!selectedEventId && <p className="text-white-500">Please choose an Event first!</p>}
+        {!selectedEventId && (
+          <p className="text-white-500">Please choose an Event first!</p>
+        )}
       </div>
 
       <form
@@ -194,7 +211,16 @@ export default function BookTableForm({events, initialEventId}) {
           <label className="sr-only" htmlFor="NrOfGuest">
             Number Of Guests:
           </label>
-          <input min={1} max={8} disabled={!selectedEventId} className="w-full border-2 p-2 focus:outline-none focus:border-(--accent1) transition-colors duration-800 ease-in-out" placeholder="Number of Guests" type="number" id="NrOfGuest" {...register("guests")} />
+          <input
+            min={1}
+            max={8}
+            disabled={!selectedEventId}
+            className="w-full border-2 p-2 focus:outline-none focus:border-(--accent1) transition-colors duration-800 ease-in-out"
+            placeholder="Number of Guests"
+            type="number"
+            id="NrOfGuest"
+            {...register("guests")}
+          />
           {errors.guests && (
             <p
               role="alert"
@@ -290,7 +316,10 @@ export default function BookTableForm({events, initialEventId}) {
         </div>
       </form>
       {status && (
-        <p key={submits} className={` timedMessageBox mt-4 rounded p-3 ${isSuccess === true ? "text-center bg-green-500 text-foreground" : "text-center bg-red-400 text-foreground"}`}>
+        <p
+          key={submits}
+          className={`mt-4 rounded p-3 ${isSuccess === true ? "timedMessageBox text-center bg-green-500 text-foreground" : "text-center bg-red-400 text-foreground"}`}
+        >
           {status}
         </p>
       )}
