@@ -17,7 +17,7 @@ export default function BookTableForm({ events, initialEventId }) {
     setValue,
     watch,
     reset,
-    formState: { errors, isSubmitSuccessful },
+    formState: { errors },
   } = useForm({
     resolver: zodResolver(BookTableForms),
     defaultValues: {
@@ -32,6 +32,9 @@ export default function BookTableForm({ events, initialEventId }) {
   const selectedTable = useTableStore((state) => state.selectedTable);
   const setSelectedDate = useTableStore((state) => state.setSelectedDate);
   const setSelectedEventTitle = useTableStore((state) => state.setSelectedEventTitle);
+
+  const [status, setStatus] = useState(null);
+  const [submits, setSubmit] = useState(0);
 
   useEffect(() => {
     if (selectedTable) {
@@ -56,8 +59,24 @@ export default function BookTableForm({ events, initialEventId }) {
 
   const [isSuccess, setIsSuccess] = useState(false);
 
-  useEffect(() => {
-    if (isSuccess) {
+  const onSubmit = async (data) => {
+    setSubmit((n) => n + 1);
+
+    try {
+      const res = await fetch("https://night-club-api-2026-1nvc.onrender.com/reservations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      if (!res.ok) {
+        const result = await res.json();
+        setIsSuccess(false);
+        setStatus(result.error?.details?.[0]?.message || "Something went wrong, your reservation has not been placed :(");
+        return;
+      }
+      setIsSuccess(true);
+      setStatus("Good job, you reserved a table!");
       reset({
         eventId: selectedEventId,
         date: selectedEvent?.date.slice(0, 10),
@@ -68,26 +87,6 @@ export default function BookTableForm({ events, initialEventId }) {
         phone: "",
         comment: "",
       });
-    }
-  }, [isSuccess, reset, selectedEventId, selectedEvent]);
-
-  const [status, setStatus] = useState(null);
-
-  const onSubmit = async (data) => {
-    try {
-      const res = await fetch("https://night-club-api-2026-1nvc.onrender.com/reservations", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) {
-        const result = await res.json();
-        setIsSuccess(false);
-        setStatus(result.error?.details?.[0]?.message || "Something went wrong, your reservation has not been placed :(");
-        return;
-      }
-      setIsSuccess(true);
-      setStatus("Good job, you reserved a table!");
 
       setSelectedTable(null);
     } catch (error) {
@@ -102,9 +101,7 @@ export default function BookTableForm({ events, initialEventId }) {
         <label className="sr-only" htmlFor="eventId">
           Choose an Event
         </label>
-
         <Controller name="eventId" control={control} render={({ field }) => <EventDropdown events={events} value={field.value} onChange={field.onChange} />} />
-
         {errors.eventId && <p>{errors.eventId.message}</p>}
       </div>
 
@@ -197,7 +194,11 @@ export default function BookTableForm({ events, initialEventId }) {
           <SubmitBtn disabled={!selectedEventId} buttontxt="Reserve" className="w-full md:w-fit self-end" />
         </div>
       </form>
-      {status && <p className={` timedMessageBox mt-4 rounded p-3 ${isSuccess === true ? "text-center bg-green-500 text-foreground" : "text-center bg-red-400 text-foreground"}`}>{status}</p>}
+      {status && (
+        <p key={submits} className={` timedMessageBox mt-4 rounded p-3 ${isSuccess === true ? "text-center bg-green-500 text-foreground" : "text-center bg-red-400 text-foreground"}`}>
+          {status}
+        </p>
+      )}
     </section>
   );
 }
