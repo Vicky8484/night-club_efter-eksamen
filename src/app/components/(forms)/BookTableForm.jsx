@@ -17,7 +17,7 @@ export default function BookTableForm({events, initialEventId}) {
     setValue,
     watch,
     reset,
-    formState: {errors, isSubmitSuccessful},
+    formState: { errors },
   } = useForm({
     resolver: zodResolver(BookTableForms),
     defaultValues: {
@@ -33,9 +33,11 @@ export default function BookTableForm({events, initialEventId}) {
   const setSelectedTable = useTableStore((state) => state.setSelectedTable);
   const selectedTable = useTableStore((state) => state.selectedTable);
   const setSelectedDate = useTableStore((state) => state.setSelectedDate);
-  const setSelectedEventTitle = useTableStore(
-    (state) => state.setSelectedEventTitle,
-  );
+  const setSelectedEventTitle = useTableStore((state) => state.setSelectedEventTitle);
+  const addBookedTable = useTableStore((state) => state.addBookedTable);
+
+  const [status, setStatus] = useState(null);
+  const [submits, setSubmit] = useState(0);
 
   useEffect(() => {
     if (selectedTable) {
@@ -60,33 +62,16 @@ export default function BookTableForm({events, initialEventId}) {
 
   const [isSuccess, setIsSuccess] = useState(false);
 
-  useEffect(() => {
-    if (isSuccess) {
-      reset({
-        eventId: selectedEventId,
-        date: selectedEvent?.date.slice(0, 10),
-        name: "",
-        email: "",
-        table: "",
-        guests: "",
-        phone: "",
-        comment: "",
-      });
-    }
-  }, [isSuccess, reset, selectedEventId, selectedEvent]);
-
-  const [status, setStatus] = useState(null);
-
   const onSubmit = async (data) => {
+    setSubmit((n) => n + 1);
+
     try {
-      const res = await fetch(
-        "https://night-club-api-2026-1nvc.onrender.com/reservations",
-        {
-          method: "POST",
-          headers: {"Content-Type": "application/json"},
-          body: JSON.stringify(data),
-        },
-      );
+      const res = await fetch("https://night-club-api-2026-1nvc.onrender.com/reservations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
       if (!res.ok) {
         const result = await res.json();
         setIsSuccess(false);
@@ -98,8 +83,19 @@ export default function BookTableForm({events, initialEventId}) {
       }
       setIsSuccess(true);
       setStatus("Good job, you reserved a table!");
+      reset({
+        eventId: selectedEventId,
+        date: selectedEvent?.date.slice(0, 10),
+        name: "",
+        email: "",
+        table: "",
+        guests: "",
+        phone: "",
+        comment: "",
+      });
 
       setSelectedTable(null);
+      addBookedTable({ table: String(data.table), date: data.date });
     } catch (error) {
       setIsSuccess(false);
       setStatus("Your reservation failed :( try again");
@@ -112,27 +108,9 @@ export default function BookTableForm({events, initialEventId}) {
         <label className="sr-only" htmlFor="eventId">
           Choose an Event
         </label>
-        <Controller
-          name="eventId"
-          control={control}
-          render={({field}) => (
-            <EventDropdown
-              events={events}
-              value={field.value}
-              onChange={field.onChange}
-            />
-          )}
-        />
-        {errors.eventId && (
-          <p
-            role="alert"
-            className="rounded-b p-2 w-full
-         flex mx-auto justify-center items-center text-center
-        bg-red-400 text-foreground"
-          >
-            {errors.eventId.message}
-          </p>
-        )}
+        <Controller name="eventId" control={control} render={({ field }) => <EventDropdown events={events} value={field.value} onChange={field.onChange} />} />
+        {errors.eventId && <p>{errors.eventId.message}</p>}
+        {!selectedEventId && <p className="text-white-500">Please choose an Event first!</p>}
       </div>
 
       <form
@@ -216,14 +194,7 @@ export default function BookTableForm({events, initialEventId}) {
           <label className="sr-only" htmlFor="NrOfGuest">
             Number Of Guests:
           </label>
-          <input
-            disabled={!selectedEventId}
-            className="w-full border-2 p-2 focus:outline-none focus:border-(--accent1) transition-colors duration-800 ease-in-out"
-            placeholder="Number of Guests"
-            type="number"
-            id="NrOfGuest"
-            {...register("guests")}
-          />
+          <input min={1} max={8} disabled={!selectedEventId} className="w-full border-2 p-2 focus:outline-none focus:border-(--accent1) transition-colors duration-800 ease-in-out" placeholder="Number of Guests" type="number" id="NrOfGuest" {...register("guests")} />
           {errors.guests && (
             <p
               role="alert"
@@ -319,9 +290,7 @@ export default function BookTableForm({events, initialEventId}) {
         </div>
       </form>
       {status && (
-        <p
-          className={` timedMessageBox mt-4 rounded p-3 ${isSuccess === true ? "text-center bg-green-500 text-foreground" : "text-center bg-red-400 text-foreground"}`}
-        >
+        <p key={submits} className={` timedMessageBox mt-4 rounded p-3 ${isSuccess === true ? "text-center bg-green-500 text-foreground" : "text-center bg-red-400 text-foreground"}`}>
           {status}
         </p>
       )}
