@@ -105,6 +105,7 @@ export default function BookTableForm({ events, initialEventId }) {
         </label>
         <Controller name="eventId" control={control} render={({ field }) => <EventDropdown events={events} value={field.value} onChange={field.onChange} />} />
         {errors.eventId && <p>{errors.eventId.message}</p>}
+        {!selectedEventId && <p className="text-white-500">Please choose an Event first!</p>}
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="my-8 grid grid-cols-1 md:grid-cols-2 gap-4">
