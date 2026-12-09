@@ -63,6 +63,8 @@ const GalleryClient = ({ pictures }) => {
       {selectedPicture && (
         <motion.div onClick={() => setSelectedIndex(null)} role="dialog" aria-modal="true" aria-label={selectedPicture.description || "Gallery image"} className="focus fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
           <div ref={modalRef} tabIndex={-1} onClick={(e) => e.stopPropagation()} className="relative w-full max-w-3xl max-h-[90dvh] overflow-auto bg-background border-2 border-(--accent1)">
+            <span aria-hidden="true" className="absolute top-0 left-0 w-10 h-10 bg-(--accent1) [clip-path:polygon(0_0,100%_0,0_100%)]" />
+            <span aria-hidden="true" className="absolute bottom-0 right-0 w-10 h-10 bg-(--accent1) [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
             <img src={`https://night-club-api-2026-1nvc.onrender.com${selectedPicture.asset.url}`} alt={selectedPicture.asset.alt} className="w-full h-auto" />
             <p className="p-4">{selectedPicture.description}</p>
             <button onClick={() => setSelectedIndex(null)} aria-label="Close" className="focus absolute top-2 right-2 text-white text-2xl">
