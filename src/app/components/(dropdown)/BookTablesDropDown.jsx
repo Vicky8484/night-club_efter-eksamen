@@ -14,8 +14,8 @@ export default function EventDropdown({events = [], value, onChange}) {
   return (
     <Listbox value={value} onChange={onChange}>
       <div className="relative inline-block text-left">
-        <ListboxButton className="w-full flex items-center rounded-md border-2 border-foreground/75 bg-(--subtle) hover:bg-(--color-accent-hover) px-3 py-2 text-left text-white focus focus:bg-(--accent1) active:bg-(--accent1) transition-colors duration-400 ease-in-out">
-          {selectedEvent ? selectedEvent.title : "Choose an Event"}{" "}
+        <ListboxButton className="w-full flex justify-between items-center rounded-md border-2 border-foreground/75 bg-(--subtle) hover:bg-(--color-accent-hover) px-3 py-2 text-left text-white focus focus:bg-(--accent1) active:bg-(--accent1) transition-colors duration-400 ease-in-out">
+          {selectedEvent ? selectedEvent.title : "Choose an Event"}
           <MdArrowDropDown className="size-8" />
         </ListboxButton>
 

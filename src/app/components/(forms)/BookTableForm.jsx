@@ -109,7 +109,10 @@ export default function BookTableForm({events, initialEventId}) {
 
   return (
     <section>
-      <div ref={formRef}>
+      <div
+        ref={formRef}
+        className="flex flex-col md:flex-row gap-4 md:items-center"
+      >
         <label className="sr-only" htmlFor="eventId">
           Choose an Event
         </label>
@@ -126,7 +129,9 @@ export default function BookTableForm({events, initialEventId}) {
         />
         {errors.eventId && <p>{errors.eventId.message}</p>}
         {!selectedEventId && (
-          <p className="text-white-500">Please choose an Event first!</p>
+          <p className="p-3 w-full md:w-fit flex bg-(--accent2)/75 text-foreground/75">
+            Please choose an event first!
+          </p>
         )}
       </div>
 
