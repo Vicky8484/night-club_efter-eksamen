@@ -13,10 +13,11 @@ const lineVariants = {
 const SubmitBtn = ({buttontxt, disabled, className = ""}) => {
   const content = (
     <span
-      className={`block border-y-2 border-white p-2 px-4
-        text-white transition-colors duration-75
-        group-hover:text-(--accent1) group-active:text-(--accent1)
-        ${disabled ? "opacity-50" : ""}`}
+      className={`block border-y-2 border-white p-2 px-4 text-white transition-colors duration-75 ${
+        disabled
+          ? "opacity-50"
+          : "group-hover:text-(--accent1) group-active:text-(--accent1)"
+      }`}
     >
       {buttontxt}
     </span>
@@ -25,7 +26,7 @@ const SubmitBtn = ({buttontxt, disabled, className = ""}) => {
   return (
     <motion.button
       type="submit"
-      className={`focus group relative inline-block ${className}`}
+      className={`cursor-pointer focus group relative inline-block ${className}`}
       initial="rest"
       whileHover={disabled ? undefined : "hover"}
       whileTap={disabled ? undefined : "hover"}

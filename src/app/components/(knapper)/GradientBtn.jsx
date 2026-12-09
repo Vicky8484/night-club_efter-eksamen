@@ -8,27 +8,27 @@ const hoverLayer = {
   hover: {opacity: 1},
 };
 
+const MotionLink = motion.create(Link);
+
 const GradientBtn = ({link, buttontxt}) => {
   return (
-    <motion.button
+    <MotionLink
+      href={link}
       initial="rest"
       whileHover="hover"
       whileTap="hover"
-      className="focus relative isolate inline-block border-2 border-solid border-transparent bg-(image:--gradient) p-2 px-4"
+      className="focus relative isolate inline-block cursor-pointer border-2 border-solid border-transparent bg-(image:--gradient) p-2 px-4"
       style={{borderImage: "var(--border-gradient2) 1"}}
     >
       <motion.span
         aria-hidden="true"
-        className="pointer-events-none absolute border-2 border-solid border-transparent -inset-0.5 bg-(image:--gradient2)"
+        className="pointer-events-none absolute -inset-0.5 border-2 border-solid border-transparent bg-(image:--gradient2)"
         variants={hoverLayer}
         transition={{duration: 0.5, ease: "easeInOut"}}
         style={{borderImage: "var(--border-gradient3) 1"}}
       />
-
-      <Link href={link} className="relative z-10 block">
-        {buttontxt}
-      </Link>
-    </motion.button>
+      <span className="relative z-10 block">{buttontxt}</span>
+    </MotionLink>
   );
 };
 
