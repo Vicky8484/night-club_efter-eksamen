@@ -46,7 +46,7 @@ const WelcomeFeatured = ({src, alt, ikon, overskrift, beskrivelse}) => {
         whileTap="hover"
         tabIndex={0}
         aria-expanded={cardIsOpen}
-        className="focus group relative isolate block aspect-square md:aspect-3/4 overflow-hidden"
+        className="focus group relative isolate block aspect-3/4 overflow-hidden"
       >
         <Image
           src={src}
@@ -66,7 +66,7 @@ const WelcomeFeatured = ({src, alt, ikon, overskrift, beskrivelse}) => {
             className="pointer-events-none absolute bottom-0 right-0 w-10 h-10 origin-bottom-right scale-0 bg-(--accent1) [clip-path:polygon(100%_0,100%_100%,0_100%)] transition-transform duration-500 ease-out group-hover:scale-130 group-focus-visible:scale-130 group-data-[open=true]:scale-130"
           />
 
-          <div className="flex w-20 h-20 border-2 border-(--accent1) justify-center items-center">
+          <div className="flex w-20 h-20 p-1 md:p-0 md:border-2 md:border-(--accent1) justify-center items-center">
             {ikon}
           </div>
           <br />
@@ -76,7 +76,7 @@ const WelcomeFeatured = ({src, alt, ikon, overskrift, beskrivelse}) => {
               {overskrift}
             </motion.h4>
 
-            <motion.p variants={pVariants} className="text-center">
+            <motion.p variants={pVariants} className="text-center px-5">
               {beskrivelse}
             </motion.p>
           </div>

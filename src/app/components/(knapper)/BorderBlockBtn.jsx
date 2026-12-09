@@ -18,28 +18,15 @@ const BorderBlockBtn = ({
   type = "button",
   disabled = false,
 }) => {
-  const content = (
-    <span
-      className={`block border-y-2 border-white p-2 px-4
-        text-white transition-colors duration-75
-        group-hover:text-(--accent1) group-active:text-(--accent1)
-        ${disabled ? "opacity-50" : ""}`}
-    >
-      {buttontxt}
-    </span>
-  );
-
-  return (
-    <motion.button
-      type={type}
-      className={`focus group relative inline-block ${className}`}
-      initial="rest"
-      whileHover={disabled ? undefined : "hover"}
-      whileTap={disabled ? undefined : "hover"}
-      disabled={disabled}
-    >
-      {link ? <Link href={link}>{content}</Link> : content}
-
+  const innerContent = (
+    <>
+      <span
+        className={`block border-y-2 border-white p-2 px-4 text-white transition-colors duration-75 hover:text-(--accent1) group-active:text-(--accent1) ${
+          disabled ? "opacity-50" : ""
+        }`}
+      >
+        {buttontxt}
+      </span>
       <motion.span
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-right bg-(--accent1)"
@@ -50,6 +37,38 @@ const BorderBlockBtn = ({
         className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left bg-(--accent1)"
         variants={lineVariants}
       />
+    </>
+  );
+
+  const sharedClasses = `focus group relative inline-block ${
+    disabled ? "cursor-not-allowed" : "cursor-pointer"
+  } ${className}`;
+
+  if (link && !disabled) {
+    return (
+      <Link href={link} className={sharedClasses}>
+        <motion.span
+          className="block"
+          initial="rest"
+          whileHover="hover"
+          whileTap="hover"
+        >
+          {innerContent}
+        </motion.span>
+      </Link>
+    );
+  }
+
+  return (
+    <motion.button
+      type={type}
+      className={sharedClasses}
+      initial="rest"
+      whileHover={disabled ? undefined : "hover"}
+      whileTap={disabled ? undefined : "hover"}
+      disabled={disabled}
+    >
+      {innerContent}
     </motion.button>
   );
 };

@@ -70,7 +70,7 @@ export default async function BookTable({params}) {
           alt={event.heroAsset.alt}
           width={event.heroAsset.width}
           height={event.heroAsset.height}
-          className="full-bleed w-full object-cover aspect-16/4"
+          className="full-bleed w-full object-cover object-top aspect-16/4"
         />
         <article className="gap-4">
           <h1 lang="en" className="text-[clamp(3rem,4vw,4rem)] mb-4">
@@ -156,7 +156,7 @@ export default async function BookTable({params}) {
               <h4 className="flex justify-between">
                 AGE LIMIT <span>{event.ageLimit || "Age limit is coming"}</span>
               </h4>
-              <span className="bg-red-400 p-1 w-full text-foreground text-sm text-center rounded-full">
+              <span className="bg-(--accent2)/55 p-1 w-full text-foreground/75 text-sm text-center rounded-full">
                 ID REQUIRED
               </span>
               <GradientBtn

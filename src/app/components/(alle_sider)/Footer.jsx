@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+
 import {FaFacebookF} from "react-icons/fa6";
 import {FaSnapchatGhost} from "react-icons/fa";
 import {FaInstagram} from "react-icons/fa6";
@@ -16,13 +18,14 @@ const Footer = () => {
       <section className="flex flex-col gap-12">
         <section className="grid relative z-10 grid-cols-1 md:grid-cols-3 gap-8">
           <article className="flex flex-col items-center md:items-start gap-10">
-            <Image
-              src="/assets/icon/Logo_main.svg"
-              alt="Night Club"
-              width={180}
-              height={60}
-            />
-
+            <Link href="/" className="cursor-pointer">
+              <Image
+                src="/assets/icon/Logo_main.svg"
+                alt="Night Club"
+                width={180}
+                height={60}
+              />
+            </Link>
             <div className="flex flex-col gap-6 text-center md:text-left">
               <div className="flex flex-col gap-3">
                 <h3 className="text-(--accent1)">LOCATION</h3>
@@ -116,21 +119,21 @@ const Footer = () => {
               <div
                 tabIndex={0}
                 aria-label="Facebook"
-                className="focus border-2 border-foreground w-10 h-10 flex items-center justify-center transition duration-300 hover:border-(--accent1) hover:text-(--accent1)"
+                className="cursor-pointer focus border-2 border-foreground w-10 h-10 flex items-center justify-center transition duration-300 hover:border-(--accent1) hover:text-(--accent1)"
               >
                 <FaFacebookF />
               </div>
               <div
                 tabIndex={0}
                 aria-label="Instagram"
-                className="focus border-2 border-foreground w-10 h-10 flex items-center justify-center transition duration-300 hover:border-(--accent1) hover:text-(--accent1)"
+                className="cursor-pointer focus border-2 border-foreground w-10 h-10 flex items-center justify-center transition duration-300 hover:border-(--accent1) hover:text-(--accent1)"
               >
                 <FaInstagram />
               </div>
               <div
                 tabIndex={0}
                 aria-label="Snapchat"
-                className="focus border-2 border-foreground w-10 h-10 flex items-center justify-center transition duration-300 hover:border-(--accent1) hover:text-(--accent1)"
+                className="cursor-pointer focus border-2 border-foreground w-10 h-10 flex items-center justify-center transition duration-300 hover:border-(--accent1) hover:text-(--accent1)"
               >
                 <FaSnapchatGhost />
               </div>

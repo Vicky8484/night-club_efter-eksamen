@@ -268,3 +268,8 @@ h3 {
   outline-offset: 4px;
   z-index: 777;
 }
+
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}

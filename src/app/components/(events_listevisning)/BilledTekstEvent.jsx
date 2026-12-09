@@ -1,5 +1,6 @@
 import BorderBlockBtn from "@/app/components/(knapper)/BorderBlockBtn";
 import Image from "next/image";
+import Link from "next/link";
 
 const BilledTekst = ({event, reverse}) => {
   // Kodestykke kopieret fra Gemini output
@@ -22,24 +23,29 @@ const BilledTekst = ({event, reverse}) => {
   return (
     <article
       tabIndex={0}
-      className="focus group grid grid-cols-1 bg-(--subtle)/55 events:grid-cols-2 events:bg-[#090909] min-h-80 hover:bg-(--subtle)/55"
+      className="focus group grid grid-cols-1 events:grid-cols-2 bg-(--subtle)/55 events:bg-[#090909] hover:bg-(--subtle)/40 min-h-80 transition-colors duration-300 ease-in-out"
     >
-      <Image
-        src={`https://night-club-api-2026-1nvc.onrender.com${event.asset.url}`}
-        alt={event.asset.alt}
-        width={event.asset.width}
-        height={event.asset.height}
-        className={`w-full h-full aspect-video object-cover grayscale-50 group-hover:grayscale-0 ${
-          reverse ? "events:order-2" : "events:order-1"
-        }`}
-      />
+      <Link
+        href={`/eventpage/${event.id}`}
+        className={`h-full w-full  ${reverse ? "events:order-2" : "events:order-1"}`}
+      >
+        <Image
+          src={`https://night-club-api-2026-1nvc.onrender.com${event.asset.url}`}
+          alt={event.asset.alt}
+          width={event.asset.width}
+          height={event.asset.height}
+          className={`w-full aspect-video grayscale-50 group-hover:grayscale-0 transition-all duration-300 ease-in-out object-cover object-top`}
+        />
+      </Link>
       <div
         className={`flex flex-col p-4 gap-3 ${reverse ? "events:order-1" : "events:order-2"}`}
       >
         <div>
-          <h3 className="text-foreground">
-            {event.title || "Event title is coming..."}
-          </h3>
+          <Link href={`/eventpage/${event.id}`}>
+            <h3 className="text-foreground hover:text-(--color-accent-hover) transition-colors duration-300 ease-in-out">
+              {event.title || "Event title is coming..."}
+            </h3>
+          </Link>
           <p>
             <span className="text-(--accent1)">{formattedDate}</span> |{" "}
             {event.location || "Location not chosen yet"}

@@ -21,7 +21,7 @@ const Header = () => {
       <span className="full-bleed absolute top-0 left-0 w-10 h-10 bg-(--accent1) [clip-path:polygon(0_0,100%_0,0_100%)]" />
       <span className="full-bleed absolute bottom-0 right-0 w-10 h-10 bg-(--accent1) [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
 
-      <header className="flex gap-4 justify-between items-center my-5">
+      <header className="px-6 md:px-0 flex gap-4 justify-between items-center my-5">
         <Link href="/" className="focus z-10">
           <motion.img
             whileHover={{scale: 1.1}}
@@ -58,7 +58,13 @@ const Header = () => {
                           damping: 20,
                         }}
                       >
-                        <span className="block text-white">{link.label}</span>
+                        <span
+                          className={`block ${
+                            isActive ? "text-(--accent1)" : "text-white"
+                          }`}
+                        >
+                          {link.label}
+                        </span>
                         <span className="block text-(--accent1)">
                           {link.label}
                         </span>
