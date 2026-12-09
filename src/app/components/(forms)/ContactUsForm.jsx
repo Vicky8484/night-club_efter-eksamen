@@ -153,9 +153,9 @@ export default function ContactUsForm() {
       {status && (
         <p
           key={notificationKey}
-          className={`timedMessageBox mt-4 rounded p-3 ${
+          className={`mt-4 rounded p-3 ${
             status.success
-              ? "text-center bg-green-500 text-foreground"
+              ? "timedMessageBox text-center bg-green-500 text-foreground"
               : "text-center bg-red-400 text-foreground"
           }`}
         >
