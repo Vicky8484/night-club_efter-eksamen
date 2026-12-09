@@ -58,7 +58,13 @@ const Header = () => {
                           damping: 20,
                         }}
                       >
-                        <span className="block text-white">{link.label}</span>
+                        <span
+                          className={`block ${
+                            isActive ? "text-(--accent1)" : "text-white"
+                          }`}
+                        >
+                          {link.label}
+                        </span>
                         <span className="block text-(--accent1)">
                           {link.label}
                         </span>
