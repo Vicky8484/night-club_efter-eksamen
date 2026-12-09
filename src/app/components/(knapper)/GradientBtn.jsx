@@ -27,7 +27,7 @@ const GradientBtn = ({link, buttontxt}) => {
         transition={{duration: 0.5, ease: "easeInOut"}}
         style={{borderImage: "var(--border-gradient3) 1"}}
       />
-      <span className="relative z-10 block">{buttontxt}</span>
+      <span className="relative z-10 block text-center">{buttontxt}</span>
     </MotionLink>
   );
 };

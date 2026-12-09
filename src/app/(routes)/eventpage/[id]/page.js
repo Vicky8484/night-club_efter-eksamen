@@ -156,7 +156,7 @@ export default async function BookTable({params}) {
               <h4 className="flex justify-between">
                 AGE LIMIT <span>{event.ageLimit || "Age limit is coming"}</span>
               </h4>
-              <span className="bg-red-400 p-1 w-full text-foreground text-sm text-center rounded-full">
+              <span className="bg-(--accent2)/55 p-1 w-full text-foreground/75 text-sm text-center rounded-full">
                 ID REQUIRED
               </span>
               <GradientBtn
