@@ -34,16 +34,16 @@ const CommentSection = ({comments = [], eventId}) => {
           return (
             <article
               key={comment.id}
-              className="bg-(--subtle)/75 p-4 rounded-md flex flex-col md:flex-row gap-4 justify-between items-center"
+              className="bg-(--subtle)/75 p-4 rounded-md flex flex-col md:flex-row gap-4 justify-between items-start md:items-center"
             >
-              <div>
+              <div className="w-full min-w-0">
                 <p className="font-bold flex flex-col md:flex-row gap-3 text-xl items-start md:items-center pb-2">
                   {comment.name}
                   <span className="text-md font-medium text-(--accent1)">
                     Posted {formattedDate}
                   </span>
                 </p>
-                <p>{comment.content}</p>
+                <p className="break-words">{comment.content}</p>
               </div>
 
               {comment.ownerId === ownerId && (
@@ -54,13 +54,14 @@ const CommentSection = ({comments = [], eventId}) => {
                     eventId,
                     ownerId,
                   )}
-                  className="bg-background/75 md:bg-transparent w-full md:w-fit p-2 md:p-0 flex justify-center rounded"
+                  className="w-full md:w-fit "
                 >
                   <button
                     type="submit"
                     aria-label={`Delete comment by ${comment.name}`}
+                    className="bg-background/40 md:bg-transparent w-full flex justify-center p-2 md:p-0  rounded"
                   >
-                    <FaTrash className="size-5 text-(--accent1) hover:text-(--accent2) transition-colors duration-300 ease-in-out" />
+                    <FaTrash className="size-5 text-(--accent1) hover:text-(--accent2) active:text-(--accent2) transition-colors duration-300 ease-in-out" />
                   </button>
                 </form>
               )}

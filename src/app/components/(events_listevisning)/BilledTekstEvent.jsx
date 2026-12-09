@@ -34,7 +34,7 @@ const BilledTekst = ({event, reverse}) => {
           alt={event.asset.alt}
           width={event.asset.width}
           height={event.asset.height}
-          className={`w-full aspect-video grayscale-50 group-hover:grayscale-0 transition-all duration-300 ease-in-out object-cover object-top`}
+          className={`w-full h-full lg:aspect-video grayscale-50 group-hover:grayscale-0 transition-all duration-300 ease-in-out object-cover object-top`}
         />
       </Link>
       <div
