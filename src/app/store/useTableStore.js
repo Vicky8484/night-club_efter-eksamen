@@ -14,4 +14,6 @@ export const useTableStore = create((set) => ({
     set({
       selectedEventTitle: title,
     }),
+  justbookedtable: [],
+  addBookedTable: (booking) => set((state) => ({ justbookedtable: [...state.justbookedtable, booking] })),
 }));
