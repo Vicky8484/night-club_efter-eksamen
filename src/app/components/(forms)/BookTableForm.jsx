@@ -146,7 +146,7 @@ export default function BookTableForm({ events, initialEventId }) {
           <label className="sr-only" htmlFor="NrOfGuest">
             Number Of Guests:
           </label>
-          <input disabled={!selectedEventId} className="w-full border-2 p-2 focus:outline-none focus:border-(--accent1) transition-colors duration-800 ease-in-out" placeholder="Number of Guests" type="number" id="NrOfGuest" {...register("guests")} />
+          <input min={1} max={8} disabled={!selectedEventId} className="w-full border-2 p-2 focus:outline-none focus:border-(--accent1) transition-colors duration-800 ease-in-out" placeholder="Number of Guests" type="number" id="NrOfGuest" {...register("guests")} />
           {errors.guests && (
             <p role="alert" className="text-red-500">
               {errors.guests.message}
