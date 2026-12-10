@@ -21,6 +21,7 @@ const ScrollBtns = ({scrollRef}) => {
     };
 
     updateButtons();
+
     container.addEventListener("scroll", updateButtons, {passive: true});
     window.addEventListener("resize", updateButtons);
 

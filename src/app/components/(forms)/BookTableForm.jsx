@@ -136,6 +136,7 @@ export default function BookTableForm({events, initialEventId}) {
       </div>
 
       <form
+        noValidate
         onSubmit={handleSubmit(onSubmit)}
         className="my-8 grid grid-cols-1 md:grid-cols-2 gap-4"
       >
