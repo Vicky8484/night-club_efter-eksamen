@@ -1,7 +1,7 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import Title from "@/app/components/(alle_sider)/Title";
-import { FaPlay, FaPause, FaVolumeUp, FaBackward, FaForward, FaRandom } from "react-icons/fa";
+import { FaPlay, FaPause, FaVolumeUp, FaBackward, FaForward, FaRandom, FaVolumeMute } from "react-icons/fa";
 
 import AlbumScroll from "@/app/components/(forside)/(night_club_track)/AlbumScroll";
 
@@ -11,6 +11,7 @@ const MusicPlayer = () => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [isMuted, setIsMuted] = useState(false);
 
   const [volume, setVolume] = useState(1);
 
@@ -56,6 +57,11 @@ const MusicPlayer = () => {
       audioRef.current.play();
     }
     setIsPlaying(!isPlaying);
+  };
+
+  const toggleMute = () => {
+    audioRef.current.muted = !isMuted;
+    setIsMuted(!isMuted);
   };
   const handleVolumeChange = (e) => {
     const newVolume = e.target.value;
@@ -129,8 +135,11 @@ const MusicPlayer = () => {
                   <FaRandom className="cursor-pointer size-8 track:size-4  md:size-6" />
                 </button>
               </div>
-              <div tabIndex={0} className="focus flex items-center gap-2">
-                <FaVolumeUp className="cursor-pointer size-8 track:size-4 md:size-6" />
+              <div className="focus flex items-center gap-2">
+                <button aria-label={isMuted ? "Unmute" : "Mute"} onClick={toggleMute} className="focus cursor-pointer">
+                  {isMuted ? <FaVolumeMute className="cursor-pointer size-8 track:size-4 md:size-6" /> : <FaVolumeUp className="cursor-pointer size-8 track:size-4 md:size-6" />}
+                </button>
+
                 <input type="range" min="0" max="1" step="0.01" value={volume} onChange={handleVolumeChange} aria-label="Volume" className="w-20 accent-(--accent1)" />
               </div>
             </div>
