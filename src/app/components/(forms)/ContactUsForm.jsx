@@ -71,6 +71,7 @@ export default function ContactUsForm() {
   return (
     <section className="py-(--big-block-space)">
       <form
+        noValidate
         onSubmit={handleSubmit(onSubmit)}
         className="mx-auto flex flex-col gap-4 max-w-150"
       >

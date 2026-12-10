@@ -3,19 +3,10 @@
 import postComment from "@/app/actions/actions";
 import BorderBlockBtn from "@/app/components/(knapper)/BorderBlockBtn";
 
-import {
-  useActionState,
-  useEffect,
-  useRef,
-  useState,
-  startTransition,
-} from "react";
+import {useActionState, useEffect, useState, startTransition} from "react";
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
-import {
-  Comment,
-  initialComment,
-} from "@/app/components/(forms)/schema/commentSchema";
+import {Comment} from "@/app/components/(forms)/schema/commentSchema";
 
 const CommentForm = ({eventId}) => {
   const [state, postCommentAction, isPending] = useActionState(postComment, {
@@ -100,6 +91,7 @@ const CommentForm = ({eventId}) => {
       <h1 className="text-3xl pb-6">LEAVE A COMMENT</h1>
 
       <form
+        noValidate
         key={`form-${formKey}`}
         onSubmit={handleSubmit(onSubmit)}
         className="flex flex-col gap-5 text-black"

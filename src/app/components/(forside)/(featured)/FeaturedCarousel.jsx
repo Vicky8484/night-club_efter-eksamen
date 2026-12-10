@@ -53,7 +53,7 @@ const FeaturedCarousel = ({events}) => {
             <FeaturedEvent
               key={event.id}
               event={event}
-              className={oneEvent ? "max-w-130" : ""}
+              className={oneEvent ? "max-w-130 " : ""}
             />
           ))
         ) : (
@@ -71,7 +71,7 @@ const FeaturedCarousel = ({events}) => {
       </div>
 
       <ActiveBtns
-        className={twoOrLess ? "featured:hidden" : ""}
+        className={`${twoOrLess ? "featured:hidden" : ""} ${oneEvent ? "hidden" : ""}`}
         events={events}
         activeIndex={activeIndex}
         onSelect={handleSelect}
