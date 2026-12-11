@@ -1,9 +1,9 @@
 "use client";
 
-import {useEffect, useState} from "react";
-import {scrollX} from "@/app/scroll";
+import { useEffect, useState } from "react";
+import { scrollX } from "@/app/scroll";
 
-const ScrollBtns = ({scrollRef}) => {
+const ScrollBtns = ({ scrollRef }) => {
   const [canScrollBack, setCanScrollBack] = useState(false);
   const [canScrollForward, setCanScrollForward] = useState(false);
 
@@ -22,7 +22,7 @@ const ScrollBtns = ({scrollRef}) => {
 
     updateButtons();
 
-    container.addEventListener("scroll", updateButtons, {passive: true});
+    container.addEventListener("scroll", updateButtons, { passive: true });
     window.addEventListener("resize", updateButtons);
 
     return () => {
@@ -38,41 +38,14 @@ const ScrollBtns = ({scrollRef}) => {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => scrollX(scrollRef, -1)}
-        disabled={backDisabled}
-        aria-label="Scroll back"
-        className="cursor-pointer focus scroll-btn group transition-transform duration-300 
-        border-2 w-10 h-10 p-2 flex items-center justify-center disabled:cursor-not-allowed"
-      >
-        <svg
-          viewBox="0 0 357 357"
-          className="-scale-x-100 w-4 h-4
-    fill-current text-white
-    transition-colors duration-300
-    group-hover:text-(--accent1) group-disabled:text-(--subtle)/65
-  group-enabled:group-hover:text-(--accent1)"
-        >
+      <button type="button" onClick={() => scrollX(scrollRef, -1)} disabled={backDisabled} aria-label="Scroll back" className="cursor-pointer focus scroll-btn group transition-transform duration-300n border-2 w-10 h-10 p-2 flex items-center justify-center disabled:cursor-not-allowed">
+        <svg viewBox="0 0 357 357" className="-scale-x-100 w-4 h-4 fill-current text-white transition-colors duration-300 group-hover:text-(--accent1) group-disabled:text-(--subtle)/6 group-enabled:group-hover:text-(--accent1)">
           <polygon points="38.25,0 38.25,357 318.75,178.5" />
         </svg>
       </button>
 
-      <button
-        type="button"
-        onClick={() => scrollX(scrollRef, 1)}
-        disabled={forwardDisabled}
-        aria-label="Scroll forward"
-        className="cursor-pointer focus scroll-btn group transition-transform duration-300 border-2 w-10 h-10 p-2 flex items-center justify-center disabled:cursor-not-allowed"
-      >
-        <svg
-          viewBox="0 0 357 357"
-          className="w-4 h-4
-    fill-current text-white
-    transition-colors duration-300
-    group-hover:text-(--accent1) group-disabled:text-(--subtle)/65
-  group-enabled:group-hover:text-(--accent1)"
-        >
+      <button type="button" onClick={() => scrollX(scrollRef, 1)} disabled={forwardDisabled} aria-label="Scroll forward" className="cursor-pointer focus scroll-btn group transition-transform duration-300 border-2 w-10 h-10 p-2 flex items-center justify-center disabled:cursor-not-allowed">
+        <svg viewBox="0 0 357 357" className="w-4 h-4 fill-current text-white transition-colors duration-300 group-hover:text-(--accent1) group-disabled:text-(--subtle)/65 group-enabled:group-hover:text-(--accent1)">
           <polygon points="38.25,0 38.25,357 318.75,178.5" />
         </svg>
       </button>

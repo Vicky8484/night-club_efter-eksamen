@@ -34,12 +34,7 @@ const Testimonials = ({ testimonials }) => {
 
   return (
     <section className="full-bleed relative isolate py-(--big-block-space)">
-      <span
-        aria-hidden="true"
-        className="pointer-events-none full-bleed absolute inset-0 z-0 bg-[url('/assets/bg/footerbg.jpg')] bg-cover
-      bg-center
-      bg-no-repeat opacity-10"
-      />
+      <span aria-hidden="true" className="pointer-events-none full-bleed absolute inset-0 z-0 bg-[url('/assets/bg/footerbg.jpg')] bg-cover bg-center bg-no-repeat opacity-10" />
       <Title overskrift="Testimonials" />
       <div ref={scrollRef} onScroll={handleScroll} className="relative flex w-full snap-x snap-mandatory gap-4 overflow-x-auto hide-scrollbar scrollbar-none overflow-visible snap-none">
         {testimonials.map((testimonial) => (
