@@ -16,7 +16,7 @@ export default async function Home() {
       <WelcomeSection />
       <FeaturedSection />
       <Gallery />
-      <MusicPlayer suppressHydrationWarning={true} />
+      <MusicPlayer />
       <Video />
       <TestimonialSEction />
       <SubscribeForm />
