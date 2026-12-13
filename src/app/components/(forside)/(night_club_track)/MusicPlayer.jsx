@@ -1,7 +1,15 @@
 "use client";
-import { useState, useRef, useEffect } from "react";
+import {useState, useRef, useEffect} from "react";
 import Title from "@/app/components/(alle_sider)/Title";
-import { FaPlay, FaPause, FaVolumeUp, FaBackward, FaForward, FaRandom, FaVolumeMute } from "react-icons/fa";
+import {
+  FaPlay,
+  FaPause,
+  FaVolumeUp,
+  FaBackward,
+  FaForward,
+  FaRandom,
+  FaVolumeMute,
+} from "react-icons/fa";
 
 import AlbumScroll from "@/app/components/(forside)/(night_club_track)/AlbumScroll";
 
@@ -42,6 +50,7 @@ const MusicPlayer = () => {
       audio: "/assets/media/black-box-funky.mp3",
     },
   ];
+
   const [currentTrack, setCurrentTrack] = useState(tracks[0]);
 
   const formatTime = (seconds) => {
@@ -100,7 +109,11 @@ const MusicPlayer = () => {
       <Title overskrift="Night Club Track" />
 
       <div className="flex flex-col track:flex-row bg-(--subtle)">
-        <img src={currentTrack.image} alt={currentTrack.name} className="aspect-square object-cover w-full md:w-65" />
+        <img
+          src={currentTrack.image}
+          alt={currentTrack.name}
+          className="aspect-square object-cover w-full md:w-65"
+        />
         <div className="p-4 flex flex-col md:flex-row w-full">
           <audio
             ref={audioRef}
@@ -115,38 +128,94 @@ const MusicPlayer = () => {
             onEnded={() => setIsPlaying(false)}
           />
           <div className="flex-1 flex flex-col gap-4">
-            <h2 className="text-(--accent1) font-bold uppercase">{currentTrack.name}</h2>
-            <input tabIndex={0} type="range" min="0" max={duration} value={currentTime} onChange={handleSeek} aria-label={`Seek in ${currentTrack.name}`} className=" cursor-pointer focus w-full accent-(--accent1)" />
+            <h2 className="text-(--accent1) font-bold uppercase">
+              {currentTrack.name}
+            </h2>
+            <input
+              tabIndex={0}
+              type="range"
+              min="0"
+              max={duration}
+              value={currentTime}
+              onChange={handleSeek}
+              aria-label={`Seek in ${currentTrack.name}`}
+              className=" cursor-pointer focus w-full accent-(--accent1)"
+            />
             <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
               <p>
                 {formatTime(currentTime)} / {formatTime(duration)}
               </p>
               <div className="flex gap-4">
-                <button tabIndex={0} onClick={prevTrack} aria-label="Previous track" className="focus">
+                <button
+                  tabIndex={0}
+                  onClick={prevTrack}
+                  aria-label="Previous track"
+                  className="focus"
+                >
                   <FaBackward className="cursor-pointer size-8 track:size-4 md:size-6" />
                 </button>
-                <button tabIndex={0} onClick={togglePlay} aria-label={isPlaying ? "Pause" : "Play"} className="cursor-pointer focus rounded-full border border-(--accent1) p-4 ">
-                  {isPlaying ? <FaPause className="cursor-pointer size-8 track:size-4  md:size-6" /> : <FaPlay className="cursor-pointer size-8 track:size-4  md:size-6" />}
+                <button
+                  tabIndex={0}
+                  onClick={togglePlay}
+                  aria-label={isPlaying ? "Pause" : "Play"}
+                  className="cursor-pointer focus rounded-full border border-(--accent1) p-4 "
+                >
+                  {isPlaying ? (
+                    <FaPause className="cursor-pointer size-8 track:size-4  md:size-6" />
+                  ) : (
+                    <FaPlay className="cursor-pointer size-8 track:size-4  md:size-6" />
+                  )}
                 </button>
-                <button tabIndex={0} onClick={nextTrack} aria-label="Next track" className="cursor-pointer focus">
+                <button
+                  tabIndex={0}
+                  onClick={nextTrack}
+                  aria-label="Next track"
+                  className="cursor-pointer focus"
+                >
                   <FaForward className="cursor-pointer size-8 track:size-4  md:size-6" />
                 </button>
-                <button tabIndex={0} onClick={shuffleTrack} aria-label="Choose a random track" className="cursor-pointer focus">
+                <button
+                  tabIndex={0}
+                  onClick={shuffleTrack}
+                  aria-label="Choose a random track"
+                  className="cursor-pointer focus"
+                >
                   <FaRandom className="cursor-pointer size-8 track:size-4  md:size-6" />
                 </button>
               </div>
               <div className="focus flex items-center gap-2">
-                <button aria-label={isMuted ? "Unmute" : "Mute"} onClick={toggleMute} className="focus cursor-pointer">
-                  {isMuted ? <FaVolumeMute className="cursor-pointer size-8 track:size-4 md:size-6" /> : <FaVolumeUp className="cursor-pointer size-8 track:size-4 md:size-6" />}
+                <button
+                  aria-label={isMuted ? "Unmute" : "Mute"}
+                  onClick={toggleMute}
+                  className="focus cursor-pointer"
+                >
+                  {isMuted ? (
+                    <FaVolumeMute className="cursor-pointer size-8 track:size-4 md:size-6" />
+                  ) : (
+                    <FaVolumeUp className="cursor-pointer size-8 track:size-4 md:size-6" />
+                  )}
                 </button>
 
-                <input type="range" min="0" max="1" step="0.01" value={volume} onChange={handleVolumeChange} aria-label="Volume" className="w-20 accent-(--accent1)" />
+                <input
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.01"
+                  value={volume}
+                  onChange={handleVolumeChange}
+                  aria-label="Volume"
+                  className="w-20 accent-(--accent1)"
+                />
               </div>
             </div>
           </div>
         </div>
       </div>
-      <AlbumScroll tracks={tracks} currentTrack={currentTrack} setCurrentTrack={setCurrentTrack} />
+      <AlbumScroll
+        tracks={tracks}
+        currentTrack={currentTrack}
+        setCurrentTrack={setCurrentTrack}
+      />
     </section>
   );
 };

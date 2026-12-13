@@ -3,7 +3,7 @@ export function scrollX(scrollRef, direction) {
   if (!container) return;
 
   container.scrollBy({
-    left: direction * container.clientWidth * 0.8,
+    left: direction * container.clientWidth * 1,
     behavior: "smooth",
   });
 }
